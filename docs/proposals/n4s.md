@@ -102,7 +102,7 @@ The ledger records kinds of data and recipients, which still say a lot about a l
 Folder: `extensions/n4s`. Steps 1 to 3 may later merge into `extensions/data-footprint`; decided when step 1 is built.
 
 ## Later, outside Klin
-- **System level** (other apps, smart TVs, phones): the **N4S Box** spin-off (P46, `n4s-box.md`), a device in the home network with its own repository. It sees only which hosts are contacted, shares the ledger format, value table and recipient cards with N4S, and can receive N4S's observations over the home network.
+- **System level** (other apps, smart TVs, phones): the **N4S Box** spin-off (P46, `n4s-box.md`), a device in the home network with its own repository (`github.com/ciao-madesign/n4s`). It sees only which hosts are contacted, shares the ledger format, value table and recipient cards with N4S, and can receive N4S's observations over the home network.
 - **Data cooperative:** collective bargaining instead of individual selling (an example to study: the MIDATA cooperative, Switzerland). A separate project with its own rules (EU Data Governance Act for data intermediaries). The personal data package of step 5 would be its natural input.
 
 ## ADRs to write

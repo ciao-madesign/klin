@@ -1,6 +1,6 @@
 # Proposal – N4S Box (home network spin-off of N4S), P46
 
-Status: **proposed by the owner on 11 Dec 2026; shape decided the same day** (see "Owner decisions"). Nothing is built. Code will live in a **separate repository** (to be created by the owner and linked here); this file stays in Klin as the origin of the idea and the shared rules.
+Status: **proposed by the owner on 11 Dec 2026; shape decided the same day** (see "Owner decisions"). Nothing is built. Code lives in a **separate repository**, [`ciao-madesign/n4s`](https://github.com/ciao-madesign/n4s) (created by the owner on 11 Dec 2026); this file stays in Klin as the origin of the idea and the shared rules.
 
 ## What it is, in three lines
 A small, cheap device (an Orange Pi / NanoPi class board) placed inside the home network that records **which device sends data to which collector**: phones, apps, smart TVs, voice assistants, consoles, not only the browser. By default it only records; with one switch it asks for consent before data leaves for a new collector. Everything stays in the house, together with the estimated value of what was given away and how to take it back.
@@ -112,14 +112,14 @@ Klin stays the source of these shared parts; the Box pins a version of them. A c
 6. **Opening the traffic** (optional, per device), after its ADR.
 
 ## Open points
-- Name of the repository (the owner creates it) and of the device ("N4S Box" is a working name).
+- Name of the device ("N4S Box" is a working name). Repository: `ciao-madesign/n4s` (decided 11 Dec 2026: Box only; the N4S extension stays in Klin).
 - How notifications reach the phone without any outside service (local web push, a local notification server on the Box, or N4S only).
 - Default for "no answer" in protection mode: deny or allow.
 - List of essential services and the classification of collectors: from which data, with which licence.
 - Measured speed and temperature of the chosen board.
 - Relation with the Geographic Traffic Controller proposal (deferred by ADR 0006): the Box is a natural place for country rules, but they stay out of scope.
 
-## ADRs to write (in the new repository)
+## ADRs to write (in `ciao-madesign/n4s`)
 - Update route of the Box's software.
 - Opening the traffic (local proxy and certificate).
 - Network lookups for recipient cards (same question as N4S, to keep aligned).

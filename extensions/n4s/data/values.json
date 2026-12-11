@@ -46,6 +46,24 @@
       "url": "https://doi.org/10.1787/5k486qtxldmq-en",
       "year": 2013,
       "checked": "citation only; method survey, no figure taken from it yet"
+    },
+    "cnil_2025": {
+      "title": "CNIL, Monetisation of personal data: how much is our data worth? (survey of 2,082 French residents)",
+      "url": "https://www.cnil.fr/en/monetisation-personal-data-how-much-our-data-worth",
+      "year": 2024,
+      "checked": "page read on 11 Dec 2026: online survey 18-23 Dec 2024, 2,082 French residents aged 15+; 65% willing to sell; most common valuation 10 to 30 EUR per month (28%); 6% below 1 EUR, 14% above 200 EUR; CNIL's supply-and-demand reading gives about 40 EUR per month per service and says the acceptance price is likely lower in practice"
+    },
+    "noyb_consent_or_pay_2025": {
+      "title": "noyb, Consent or Pay study: user choice",
+      "url": "https://noyb.eu/sites/default/files/2025-12/noyb_Consent_or Pay_Study_User_Choice.pdf",
+      "year": 2025,
+      "checked": "not opened; figures from search summaries only; authors warn it likely overestimates willingness to pay"
+    },
+    "prince_2020": {
+      "title": "Prince et al., discrete-choice study of the value of personal data (FTC PrivacyCon 2020), includes Germany",
+      "url": "https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-jeffrey_prince.pdf",
+      "year": 2020,
+      "checked": "not opened; figures from search summaries only"
     }
   },
   "profiles": {
@@ -217,6 +235,65 @@
       "reliability": "low",
       "status": "sourced",
       "method": "Quoted add-on of 5 USD per thousand records. One broker, one quote, not a purchase; shows only that an extra variable is priced in fractions of a cent on top of a record."
+    },
+    {
+      "id": "asking_price.cnil_fr_2025",
+      "measure": "asking_price",
+      "applies_to": "selling access to personal data, per subscribed service",
+      "kinds": [],
+      "unit": "EUR per month",
+      "region": "FR",
+      "value": {
+        "min": 10,
+        "mid": null,
+        "max": 30
+      },
+      "sources": [
+        "cnil_2025"
+      ],
+      "reliability": "medium",
+      "status": "sourced",
+      "method": "CNIL online survey (Dec 2024, 2,082 French residents, representative). Most common valuation band 10 to 30 EUR per month (28% of respondents); 35% would not sell at any price. CNIL's own reading of the supply and demand curves is about 40 EUR per month per service, which it says is probably an upper bound. France only, stated (not real) choices. Mid left empty: no median is reported on the page."
+    },
+    {
+      "id": "asking_price.prince_location_2020",
+      "measure": "asking_price",
+      "applies_to": "sharing location data with an app or service",
+      "kinds": [
+        "location"
+      ],
+      "unit": "USD per month",
+      "region": "DE+Americas",
+      "value": {
+        "min": null,
+        "mid": 1.82,
+        "max": null
+      },
+      "sources": [
+        "prince_2020"
+      ],
+      "reliability": "low",
+      "status": "to_verify",
+      "method": "Willingness to accept, discrete-choice experiment. Figure from search summary of the study; sample and period to confirm."
+    },
+    {
+      "id": "asking_price.noyb_privacy_2025",
+      "measure": "asking_price",
+      "applies_to": "value placed on not being tracked (consent-or-pay choice)",
+      "kinds": [],
+      "unit": "EUR",
+      "region": "EU",
+      "value": {
+        "min": null,
+        "mid": 2.35,
+        "max": null
+      },
+      "sources": [
+        "noyb_consent_or_pay_2025"
+      ],
+      "reliability": "low",
+      "status": "to_verify",
+      "method": "Average value reached by participants in a lab-style study; authors say it probably overstates willingness to pay because there was no real cost, and it fell when people were shown average advertising revenue per user. Unit and period to confirm."
     }
   ],
   "missing": [
@@ -224,6 +301,10 @@
     "Broker prices outside the US and for consumers; the FT 2013 calculator and Incogni were not found",
     "Value split by kind of data (the table has no per-kind figure yet)",
     "Exchange rate source for USD to EUR",
-    "Numbers of Acquisti, John & Loewenstein 2013 and the OECD methods, read in the papers"
+    "Acquisti, John & Loewenstein 2013 numbers: the CMU PDF path returned 404; OECD 2013 methods page blocked by the site",
+    "Meta Europe revenue per user: regional ARPP is in Meta's earnings presentations (blocked by the site); Europe revenue of about 46.6 billion USD for 2025 was reported by a secondary summary",
+    "Dark web price indices (SOCRadar 2026: about 1 to 4 USD per generic record) describe criminal markets, not legitimate collectors: use only as a separate, labelled context",
+    "EDPB data broker market study: the guessed PDF path returned 404, find the real address on the EDPB site",
+    "noyb study PDF and Prince et al. FTC slides: not found at the addresses found by search (404 or anti-bot challenge); Springer page for Winegar and Sunstein shows an anti-bot challenge"
   ]
 }

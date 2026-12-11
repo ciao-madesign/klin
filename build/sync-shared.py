@@ -8,7 +8,7 @@ import filecmp, pathlib, shutil, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "extensions/_shared"
-TARGETS = ["welcome", "newtab", "connections", "self-test", "lookalike", "private-window", "attempts-log", "username-check", "alias-registry", "privacy-level", "independent-services"]
+TARGETS = ["welcome", "help", "newtab", "connections", "self-test", "lookalike", "private-window", "attempts-log", "username-check", "alias-registry", "privacy-level", "independent-services"]
 
 # Single files that more than one extension needs, copied from where they live.
 COPIES = [("extensions/lookalike/detect.js", "extensions/independent-services/detect.js")]

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="h_title">Klin help</title>
+<link rel="stylesheet" href="../shared/klin.css">
+<link rel="stylesheet" href="style.css">
+<script src="../shared/i18n.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="mark"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 50a45 45 0 1 0 90 0a45 45 0 1 0-90 0ZM14 38L50 52L86 38L86 56L50 68L14 56Z"/></svg><span>Klin</span></p>
+    <h1 data-i18n="h_h">Help</h1>
+    <p class="lead" data-i18n="h_lead">Everything here is part of the browser and works without a connection. Pick a topic.</p>
+    <nav><ul class="plain">
+      <li id="all"><a href="#" data-i18n="h_all">All topics</a></li>
+      <li><a href="#tracking" data-i18n="t_tracking_h">Tracking and advertising</a></li>
+      <li><a href="#cookies" data-i18n="t_cookies_h">Cookies</a></li>
+      <li><a href="#levels" data-i18n="t_levels_h">Protection levels</a></li>
+      <li><a href="#connections" data-i18n="t_connections_h">What the browser connects to</a></li>
+      <li><a href="#passwords" data-i18n="t_passwords_h">Passwords and your data</a></li>
+      <li><a href="#broken" data-i18n="t_broken_h">A site does not work</a></li>
+    </ul></nav>
+  </header>
+
+  <section class="read topic" id="tracking">
+    <h2 data-i18n="t_tracking_h">Tracking and advertising</h2>
+    <p data-i18n="t_tracking_p">Klin blocks advertising and known trackers, keeps each site's cookies separate from the others, and adds noise to the signals sites use to recognise your device. This makes you **harder to follow**. It does not make you anonymous: websites still see your internet address, and your provider still sees which sites you contact.</p>
+  </section>
+  <section class="read topic" id="cookies">
+    <h2 data-i18n="t_cookies_h">Cookies</h2>
+    <p data-i18n="t_cookies_p">A cookie is a small note a site keeps in your browser. In Klin each site gets its own cookies, and other sites cannot read them, so a site cannot follow you to the next one through them. If a site asks you to log in again every time, check that you did not clear your data on closing.</p>
+  </section>
+  <section class="read topic" id="levels">
+    <h2 data-i18n="t_levels_h">Protection levels</h2>
+    <p data-i18n="t_levels_p">Klin starts at the **Standard** level, so that sites keep working. The **Advanced** level also hides your time zone and may make a few sites misbehave. Use the **Privacy level** button in the toolbar to change it; it also shows what each level does not hide.</p>
+  </section>
+  <section class="read topic" id="connections">
+    <h2 data-i18n="t_connections_h">What the browser connects to</h2>
+    <p data-i18n="t_connections_p">Klin lists every connection the browser makes by itself and why. Open the **Klin connections** button in the toolbar. If a connection is not on the list, that is a fault: please report it.</p>
+  </section>
+  <section class="read topic" id="passwords">
+    <h2 data-i18n="t_passwords_h">Passwords and your data</h2>
+    <p data-i18n="t_passwords_p">Klin has no account and no cloud. Passwords, history and bookmarks stay in your profile folder on this computer; nothing is sent to Klin or to anyone else, and nothing is synchronised. Deleting the profile folder deletes all of it. This also means that if you lose the folder, nobody can give it back: make your own copy.</p>
+  </section>
+  <section class="read topic" id="broken">
+    <h2 data-i18n="t_broken_h">A site does not work</h2>
+    <p data-i18n="t_broken_p">First try reloading the page. Then try the **Standard** level if you chose Advanced. If the page still looks wrong, the blocker may be hiding a part it needs: use the blocker button in the toolbar to switch it off for that site only.</p>
+  </section>
+
+  <footer><p class="muted" data-i18n="h_foot">This page is part of the browser. It loads nothing from the internet.</p></footer>
+</main>
+<script src="topics.js"></script>
+</body>
+</html>

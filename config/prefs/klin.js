@@ -92,3 +92,8 @@ pref("browser.discovery.enabled", false);                             // persona
 pref("extensions.getAddons.cache.enabled", false);                    // add-on metadata fetched from Mozilla
 pref("browser.search.searchEnginesURL", "");                          // Mozilla's search-engine add-ons page
 pref("app.shield.optoutstudies.enabled", false);                      // studies (also off by policy)
+
+// Help inside the browser, no network (decision of 11 Dec 2026): Firefox's help links ("Learn more") open Klin's help extension.
+// The extension address needs a fixed id: it is pinned here and must be the same wherever help@klin is installed.
+pref("extensions.webextensions.uuids", "{\"help@klin\":\"b80713f6-f760-490f-b0c4-1e4be13ca4af\"}");
+pref("app.support.baseURL", "moz-extension://b80713f6-f760-490f-b0c4-1e4be13ca4af/page/index.html#");

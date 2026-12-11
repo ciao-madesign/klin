@@ -42,7 +42,7 @@ Android (GeckoView), local sync, iOS evaluation.
 - The energy/traffic baseline against stock Firefox is done **after** the first package, on the real Klin, not before.
 - The first test package is **Windows only**; Linux and macOS later.
 - N4S default is **record only, let the data through**; "ask first" is a switch (P45, point 8 confirmed).
-- Help is **inside the browser, no network**: "Learn more" and help links open Klin's own pages shipped with the package, never `support.mozilla.org` and never a Klin website. To build: a `help` extension (pages in Italian/English, same style) and the help link prefs pointed at it; until then the Mozilla help links stay a known level A gap.
+- Help is **inside the browser, no network**: "Learn more" and help links open Klin's own pages shipped with the package, never `support.mozilla.org` and never a Klin website. Built (11 Dec 2026): `extensions/help` and the help prefs, tested on Linux; still to do: owner review of the text, signing, bundle entry.
 
 ## Decisions still waiting for the owner
 Review of the Italian text; charter approval (P36); theme switch design.

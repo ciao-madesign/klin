@@ -112,7 +112,7 @@ Klin stays the source of these shared parts; the Box pins a version of them. A c
 6. **Opening the traffic** (optional, per device), after its ADR.
 
 ## Open points
-- Name of the device ("N4S Box" is a working name). Repository: `ciao-madesign/n4s` (decided 11 Dec 2026: Box only; the N4S extension stays in Klin).
+- Name of the device ("N4S Box" is a working name). Repository: `ciao-madesign/n4s` (decided 11 Dec 2026: Box only; the N4S extension stays in Klin). Licence of the repository: MIT (decided 11 Dec 2026), like the original code of Klin.
 - How notifications reach the phone without any outside service (local web push, a local notification server on the Box, or N4S only).
 - Default for "no answer" in protection mode: deny or allow.
 - List of essential services and the classification of collectors: from which data, with which licence.

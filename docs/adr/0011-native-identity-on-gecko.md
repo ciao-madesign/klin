@@ -1,6 +1,6 @@
 # ADR 0011 – Native identity on Gecko
 
-Status: proposed (owner to accept)
+Status: accepted (owner, 11 Dec 2026)
 
 ## Context
 The owner wants users to feel they use a native browser, not Mozilla's or Chrome's with a mask on top. The first Windows test package looked like plain Firefox (STATUS, "Identity", 14 Nov 2026). Stage 1 (theme, start page, no Firefox onboarding, no patch) is done. Stage 2 (rebranded build) was announced "with its own ADR": this is it, widened from name and icon to the whole visible surface.

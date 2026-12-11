@@ -12,7 +12,7 @@
 | 0008 | (number never used on any branch) | – | – |
 | 0009 | Support program for the VPN command (level 2) and the download scan | accepted | this branch |
 | 0010 | Signing Klin's own extensions (Mozilla, unlisted, signed by the owner) | accepted | this branch |
-| 0011 | Native identity on Gecko (no Chromium; rebrand the whole visible surface) | proposed | this branch |
+| 0011 | Native identity on Gecko (no Chromium; rebrand the whole visible surface) | accepted | this branch |
 
 Rule: the next number is the highest one on the default branch plus one. Before taking a number, look at the other open branches (`git ls-tree origin/<branch> docs/adr/`), so two sessions do not use the same one.
 

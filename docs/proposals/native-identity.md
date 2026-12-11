@@ -5,7 +5,7 @@ Goal: a user never feels they use Mozilla's or Chrome's browser. Decision and re
 | # | Area | How | Level | Check |
 |---|---|---|---|---|
 | 1 | Name, icon, installer, process name (`klin.exe`), title bar, window class | branding + build | A | scan.py on the package; owner looks at taskbar, Alt-Tab, Add/Remove programs |
-| 2 | Mozilla links and services (Pocket, accounts, sync promo, what's new, help, feedback) — **partly done**: promo/report/feedback prefs; open: help links (`app.support.baseURL`, "Learn more"), release notes, safe-browsing report pages | policies and prefs | A | `connections` test: no Mozilla host |
+| 2 | Mozilla links and services (Pocket, accounts, sync promo, what's new, help, feedback) — **partly done**: promo/report/feedback prefs; open: help links (`app.support.baseURL`, "Learn more") — owner decided 11 Dec 2026: local help pages inside the browser, no network, release notes, safe-browsing report pages | policies and prefs | A | `connections` test: no Mozilla host |
 | 3 | Onboarding, default-browser prompts, update notes | prefs, own pages | A | done in stage 1 (`newtab`), re-check |
 | 4 | Words "Firefox" and "Mozilla" in menus, dialogs, settings | locale strings | B | scan.py on the interface strings |
 | 5 | `about:` pages (about, support, config warnings, home, newtab) and network error pages | own pages / redirects | B | scan.py + owner walk-through |

@@ -21,37 +21,37 @@
     "message": "Tracking and advertising"
   },
   "t_tracking_p": {
-    "message": "Klin blocks advertising and known trackers, keeps each site's cookies separate from the others, and adds noise to the signals sites use to recognise your device. This makes you **harder to follow**. It does not make you anonymous: websites still see your internet address, and your provider still sees which sites you contact."
+    "message": "Klin blocks ads and known trackers. A tracker is a script that follows you from site to site. Klin also keeps each site's cookies apart, and adds noise to fingerprinting: recognising you by the traits of your device. You become **harder to follow**. Klin does not make you anonymous: sites still see your IP address, and your provider still sees which sites you contact."
   },
   "t_cookies_h": {
     "message": "Cookies"
   },
   "t_cookies_p": {
-    "message": "A cookie is a small note a site keeps in your browser. In Klin each site gets its own cookies, and other sites cannot read them, so a site cannot follow you to the next one through them. If a site asks you to log in again every time, check that you did not clear your data on closing."
+    "message": "A cookie is a small note a site keeps in your browser. In Klin each site has its own cookies. Other sites cannot read them, so cookies cannot follow you from one site to the next. A site asks you to log in every time? Check that you did not choose to clear data on closing."
   },
   "t_levels_h": {
     "message": "Protection levels"
   },
   "t_levels_p": {
-    "message": "Klin starts at the **Standard** level, so that sites keep working. The **Advanced** level also hides your time zone and may make a few sites misbehave. Use the **Privacy level** button in the toolbar to change it; it also shows what each level does not hide."
+    "message": "Klin starts at **Standard**, so sites keep working. **Advanced** also hides your time zone, and some sites may stop working. Change level with the **Privacy level** button in the toolbar. It also says what each level does not hide."
   },
   "t_connections_h": {
     "message": "What the browser connects to"
   },
   "t_connections_p": {
-    "message": "Klin lists every connection the browser makes by itself and why. Open the **Klin connections** button in the toolbar. If a connection is not on the list, that is a fault: please report it."
+    "message": "Klin lists every connection the browser makes by itself, and why. Open the **Klin connections** button in the toolbar. A connection missing from the list is a defect. Report it."
   },
   "t_passwords_h": {
     "message": "Passwords and your data"
   },
   "t_passwords_p": {
-    "message": "Klin has no account and no cloud. Passwords, history and bookmarks stay in your profile folder on this computer; nothing is sent to Klin or to anyone else, and nothing is synchronised. Deleting the profile folder deletes all of it. This also means that if you lose the folder, nobody can give it back: make your own copy."
+    "message": "Klin has no account and no cloud. Passwords, history and bookmarks stay in your profile folder, on this computer. Nothing is sent to Klin or to anyone else, and nothing is synchronised. Delete the folder and everything is gone. Nobody can give it back: make your own copy."
   },
   "t_broken_h": {
     "message": "A site does not work"
   },
   "t_broken_p": {
-    "message": "First try reloading the page. Then try the **Standard** level if you chose Advanced. If the page still looks wrong, the blocker may be hiding a part it needs: use the blocker button in the toolbar to switch it off for that site only."
+    "message": "Reload the page. If you chose Advanced, go back to **Standard**. Still wrong? The blocker may be hiding a part the page needs. Use the blocker button in the toolbar to switch it off for that site only."
   },
   "h_all": {
     "message": "All topics"

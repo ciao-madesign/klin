@@ -25,9 +25,9 @@
     },
     "duke_brokers_2023": {
       "title": "Sherman et al., Data Brokers and the Sale of Data on U.S. Military Personnel, Duke Sanford Cyber Policy Program",
-      "url": "https://techpolicy.sanford.duke.edu/wp-content/uploads/sites/4/2023/11/Sherman-et-al-2023-Data-Brokers-and-the-Sale-of-Data-on-US-Military-Personnel.pdf",
+      "url": "https://techpolicy.sanford.duke.edu/wp-content/uploads/2023/11/Sherman-et-al-2023-Data-Brokers-and-the-Sale-of-Data-on-US-Military-Personnel.pdf",
       "year": 2023,
-      "checked": "not opened; range from search summaries of the study"
+      "checked": "read in full (8-page PDF) on 11 Dec 2026: purchases of 0.12 to 0.32 USD per servicemember record (4,951 to 15,000 records per order); quotes of 0.05 to 0.31; per-variable add-ons of 5 to 15 USD per thousand records from one broker"
     },
     "winegar_sunstein_2019": {
       "title": "Winegar & Sunstein, How Much Is Data Privacy Worth? A Preliminary Investigation, Journal of Consumer Policy 42, 425-440",
@@ -49,25 +49,74 @@
     }
   },
   "profiles": {
-    "eu": {"label": "Unione Europea", "currency": "EUR", "default": true},
-    "it": {"label": "Italia", "currency": "EUR", "default": true}
+    "eu": {
+      "label": "Unione Europea",
+      "currency": "EUR",
+      "default": true
+    },
+    "it": {
+      "label": "Italia",
+      "currency": "EUR",
+      "default": true
+    }
   },
   "fx": {
-    "usd_to_eur": {"value": null, "status": "to_verify", "note": "Source and date of the exchange rate still to choose (for example ECB reference rate). Until then USD values are shown in USD and not converted."}
+    "usd_to_eur": {
+      "value": null,
+      "status": "to_verify",
+      "note": "Source and date of the exchange rate still to choose (for example ECB reference rate). Until then USD values are shown in USD and not converted."
+    }
   },
   "kinds": {
-    "name": {"order": 1, "group": "personal"},
-    "address": {"order": 1, "group": "personal"},
-    "location": {"order": 1, "group": "personal"},
-    "age_or_birthdate": {"order": 1, "group": "personal"},
-    "sex_or_gender": {"order": 1, "group": "personal"},
-    "origin": {"order": 1, "group": "personal"},
-    "special_categories": {"order": 1, "group": "personal", "note": "health, religion, political opinion, ethnic origin, sexual orientation (GDPR art. 9), only when a form asks"},
-    "email": {"order": 1, "group": "personal"},
-    "phone": {"order": 1, "group": "personal"},
-    "preferences_interests": {"order": 2, "group": "profile"},
-    "linked_profiles": {"order": 2, "group": "profile"},
-    "identifiers": {"order": 3, "group": "other"}
+    "name": {
+      "order": 1,
+      "group": "personal"
+    },
+    "address": {
+      "order": 1,
+      "group": "personal"
+    },
+    "location": {
+      "order": 1,
+      "group": "personal"
+    },
+    "age_or_birthdate": {
+      "order": 1,
+      "group": "personal"
+    },
+    "sex_or_gender": {
+      "order": 1,
+      "group": "personal"
+    },
+    "origin": {
+      "order": 1,
+      "group": "personal"
+    },
+    "special_categories": {
+      "order": 1,
+      "group": "personal",
+      "note": "health, religion, political opinion, ethnic origin, sexual orientation (GDPR art. 9), only when a form asks"
+    },
+    "email": {
+      "order": 1,
+      "group": "personal"
+    },
+    "phone": {
+      "order": 1,
+      "group": "personal"
+    },
+    "preferences_interests": {
+      "order": 2,
+      "group": "profile"
+    },
+    "linked_profiles": {
+      "order": 2,
+      "group": "profile"
+    },
+    "identifiers": {
+      "order": 3,
+      "group": "other"
+    }
   },
   "values": [
     {
@@ -77,8 +126,14 @@
       "kinds": [],
       "unit": "USD per person per quarter (Q4 2025, the seasonally highest quarter; not an annual figure)",
       "region": "worldwide",
-      "value": {"min": null, "mid": 16.56, "max": null},
-      "sources": ["meta_q4_2025"],
+      "value": {
+        "min": null,
+        "mid": 16.56,
+        "max": null
+      },
+      "sources": [
+        "meta_q4_2025"
+      ],
       "reliability": "low",
       "status": "to_verify",
       "method": "Advertising revenue divided by people using the platform's apps. One company, one quarter. Meta's Europe-only figure was not found. Splitting this amount among kinds of data is an open methodological problem: until it is solved, it is shown only as 'all data, one platform'."
@@ -86,15 +141,21 @@
     {
       "id": "market_price.record_military_2023",
       "measure": "market_price",
-      "applies_to": "one record of one person as offered by the data brokers studied; content of the record to confirm in the study",
+      "applies_to": "one identifiable record of one US service member bought from a data broker (name, address, email, often phone; some orders add gender, age, income, political affiliation, religion, health checkboxes)",
       "kinds": [],
       "unit": "USD per record",
       "region": "US",
-      "value": {"min": 0.12, "mid": 0.22, "max": 0.32},
-      "sources": ["duke_brokers_2023"],
-      "reliability": "low",
-      "status": "to_verify",
-      "method": "Prices the researchers paid for records of US service members; min and max as reported, mid is the arithmetic midpoint, not a reported figure. One country, one population, one year; not valid for the EU or for ordinary consumers without a second source."
+      "value": {
+        "min": 0.12,
+        "mid": 0.22,
+        "max": 0.32
+      },
+      "sources": [
+        "duke_brokers_2023"
+      ],
+      "reliability": "medium",
+      "status": "sourced",
+      "method": "Prices actually paid by the researchers for orders of about 5,000 to 15,000 records (0.12 to 0.32 USD per record), as reported in the study. Mid is the arithmetic midpoint, not a reported figure. Lowest quote 0.05 (email only); advertised bulk prices as low as 0.01. One country, one population, one year; not valid for the EU or for ordinary consumers without a second source."
     },
     {
       "id": "asking_price.survey_median_us_2019",
@@ -103,11 +164,59 @@
       "kinds": [],
       "unit": "USD (period of the $80 to confirm in the paper; the $5 is per month)",
       "region": "US",
-      "value": {"min": null, "mid": 80, "max": null},
-      "sources": ["winegar_sunstein_2019"],
+      "value": {
+        "min": null,
+        "mid": 80,
+        "max": null
+      },
+      "sources": [
+        "winegar_sunstein_2019"
+      ],
       "reliability": "low",
       "status": "to_verify",
       "method": "Median amount asked to allow access, survey of 2,416 Americans. The same people would pay a median of about 5 USD per month to keep the data private: the authors call the gap a superendowment effect and warn that neither figure is a reliable guide to welfare."
+    },
+    {
+      "id": "market_price.addon_age_or_birthdate_2023",
+      "measure": "market_price",
+      "applies_to": "adding age or birth date to an existing identifiable record, as quoted by one broker (Broker 7)",
+      "kinds": [
+        "age_or_birthdate"
+      ],
+      "unit": "USD per record",
+      "region": "US",
+      "value": {
+        "min": 0.005,
+        "mid": 0.005,
+        "max": 0.005
+      },
+      "sources": [
+        "duke_brokers_2023"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "Quoted add-on of 5 USD per thousand records. One broker, one quote, not a purchase; shows only that an extra variable is priced in fractions of a cent on top of a record."
+    },
+    {
+      "id": "market_price.addon_sex_or_gender_2023",
+      "measure": "market_price",
+      "applies_to": "adding gender to an existing identifiable record, as quoted by one broker (Broker 7)",
+      "kinds": [
+        "sex_or_gender"
+      ],
+      "unit": "USD per record",
+      "region": "US",
+      "value": {
+        "min": 0.005,
+        "mid": 0.005,
+        "max": 0.005
+      },
+      "sources": [
+        "duke_brokers_2023"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "Quoted add-on of 5 USD per thousand records. One broker, one quote, not a purchase; shows only that an extra variable is priced in fractions of a cent on top of a record."
     }
   ],
   "missing": [

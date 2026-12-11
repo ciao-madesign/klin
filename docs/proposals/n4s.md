@@ -20,7 +20,7 @@ A Klin sub-project that shows, at the moment it happens, which personal data lea
 10. **Region and currency:** Italy / European Union by default, like Greenweb; other regions selectable.
 
 ## Why it belongs in the browser
-Almost all traffic is encrypted (HTTPS). A filter on the home network (a "reverse Pi-hole") sees only **which hosts** are contacted, not **what** is sent; reading the content there would mean breaking encryption, which weakens security and breaks many apps. The browser sees the data in clear, before it is encrypted: form fields, cookies, identifiers, fingerprinting reads. That makes Klin the right place. The system-level idea (other apps, TVs, phones) stays out of scope; see "Later, outside Klin".
+Almost all traffic is encrypted (HTTPS). A filter on the home network (a "reverse Pi-hole") sees only **which hosts** are contacted, not **what** is sent; reading the content there would mean breaking encryption, which weakens security and breaks many apps. The browser sees the data in clear, before it is encrypted: form fields, cookies, identifiers, fingerprinting reads. That makes Klin the right place. The system-level idea (other apps, TVs, phones) is the spin-off **N4S Box** (P46, `n4s-box.md`); see "Later, outside Klin".
 
 ## What it builds on
 | Piece | Where | What the ledger takes from it |
@@ -102,7 +102,7 @@ The ledger records kinds of data and recipients, which still say a lot about a l
 Folder: `extensions/n4s`. Steps 1 to 3 may later merge into `extensions/data-footprint`; decided when step 1 is built.
 
 ## Later, outside Klin
-- **System level** (other apps, smart TVs, phones): only which hosts are contacted; related to the Geographic Traffic Controller proposal, deferred by ADR 0006.
+- **System level** (other apps, smart TVs, phones): the **N4S Box** spin-off (P46, `n4s-box.md`), a device in the home network with its own repository. It sees only which hosts are contacted, shares the ledger format, value table and recipient cards with N4S, and can receive N4S's observations over the home network.
 - **Data cooperative:** collective bargaining instead of individual selling (an example to study: the MIDATA cooperative, Switzerland). A separate project with its own rules (EU Data Governance Act for data intermediaries). The personal data package of step 5 would be its natural input.
 
 ## ADRs to write

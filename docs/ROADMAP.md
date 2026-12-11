@@ -38,5 +38,10 @@ Base of the "Maximum" level (P29) and of routing rules (P32). Separate module, i
 ## Phase 5 – Mobile (Later)
 Android (GeckoView), local sync, iOS evaluation.
 
-## Decisions waiting for the owner
-Review of the Italian text; charter approval; theme switch design; confirmation of N4S "record only" default wording; whether Phase 0 leftovers (energy baseline) must be done before the first package.
+## Decisions taken by the owner (11 Dec 2026)
+- The energy/traffic baseline against stock Firefox is done **after** the first package, on the real Klin, not before.
+- The first test package is **Windows only**; Linux and macOS later.
+- N4S default is **record only, let the data through**; "ask first" is a switch (P45, point 8 confirmed).
+
+## Decisions still waiting for the owner
+Review of the Italian text; charter approval (P36); theme switch design.

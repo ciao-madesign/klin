@@ -64,6 +64,12 @@
       "url": "https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-jeffrey_prince.pdf",
       "year": 2020,
       "checked": "not opened; figures from search summaries only"
+    },
+    "edpb_brokers_2026": {
+      "title": "Ruben d'Hauwers, Data Brokers Market Study (EDPB Support Pool of Experts; author's view, not the EDPB's position)",
+      "url": "https://www.edpb.europa.eu/system/files/2026-04/spe_databorkersmarketstudy_en.pdf",
+      "year": 2026,
+      "checked": "read on 11 Dec 2026 (version 2, April 2026): maps data brokers in Belgium and gives a typology; no per-record or per-person prices (pricing is 'custom' or 'not disclosed'); only company turnover for a few firms. Useful for who the collectors are, not for what data is worth"
     }
   },
   "profiles": {
@@ -304,7 +310,7 @@
     "Acquisti, John & Loewenstein 2013 numbers: the CMU PDF path returned 404; OECD 2013 methods page blocked by the site",
     "Meta Europe revenue per user: regional ARPP is in Meta's earnings presentations (blocked by the site); Europe revenue of about 46.6 billion USD for 2025 was reported by a secondary summary",
     "Dark web price indices (SOCRadar 2026: about 1 to 4 USD per generic record) describe criminal markets, not legitimate collectors: use only as a separate, labelled context",
-    "EDPB data broker market study: the guessed PDF path returned 404, find the real address on the EDPB site",
-    "noyb study PDF and Prince et al. FTC slides: not found at the addresses found by search (404 or anti-bot challenge); Springer page for Winegar and Sunstein shows an anti-bot challenge"
+    "noyb study PDF and Prince et al. FTC slides: not found at the addresses found by search (404 or anti-bot challenge); Springer page for Winegar and Sunstein shows an anti-bot challenge",
+    "European broker prices per record: the EDPB study (Belgium, 2026) was read and has none; ask other European sources (national authorities, consumer bodies, academic price audits)"
   ]
 }

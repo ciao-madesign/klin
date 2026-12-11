@@ -33,7 +33,7 @@
       "title": "Winegar & Sunstein, How Much Is Data Privacy Worth? A Preliminary Investigation, Journal of Consumer Policy 42, 425-440",
       "url": "https://doi.org/10.1007/s10603-019-09419-y",
       "year": 2019,
-      "checked": "abstract only, through a search summary; paper not opened"
+      "checked": "read on 11 Dec 2026: the abstract and Tables 1 and 2 (text supplied by the project owner from the publisher page): survey of 2,416 Americans; median willingness to accept (WTA) 80 USD, median willingness to pay (WTP) 5 USD per month; WTA medians by data type in Table 2 (answers capped at 25,000 USD). The period of the WTA amount is not stated in the abstract or tables"
     },
     "acquisti_2013": {
       "title": "Acquisti, John & Loewenstein, What Is Privacy Worth?, Journal of Legal Studies 42(2), 249-274",
@@ -197,21 +197,21 @@
     {
       "id": "asking_price.survey_median_us_2019",
       "measure": "asking_price",
-      "applies_to": "access to the personal data described in the survey (generic, health data higher)",
+      "applies_to": "allowing access to personal data in general (question Q1 of the survey)",
       "kinds": [],
-      "unit": "USD (period of the $80 to confirm in the paper; the $5 is per month)",
+      "unit": "USD (amount asked; period not stated in the abstract and tables)",
       "region": "US",
       "value": {
-        "min": null,
+        "min": 10,
         "mid": 80,
-        "max": null
+        "max": 500
       },
       "sources": [
         "winegar_sunstein_2019"
       ],
       "reliability": "low",
-      "status": "to_verify",
-      "method": "Median amount asked to allow access, survey of 2,416 Americans. The same people would pay a median of about 5 USD per month to keep the data private: the authors call the gap a superendowment effect and warn that neither figure is a reliable guide to welfare."
+      "status": "sourced",
+      "method": "Median amount asked to allow access (Table 2, answers capped at 25,000 USD); min and max are the 25th and 75th percentiles, not extremes. Survey of 2,416 Americans. The same people would pay a median of 5 USD per month to keep the data private: the authors call the gap a superendowment effect and say neither figure is a reliable guide to welfare. Means are dominated by extreme answers and are not used."
     },
     {
       "id": "market_price.addon_age_or_birthdate_2023",
@@ -454,15 +454,81 @@
       "status": "sourced",
       "method": "Modelled estimate: EU secondary data market (26.7 to 40.5 bn EUR a year, from an industry market-size figure) divided by the population aged 15+, then averaged with a mock-profile price from the literature. Commissioned by a consumer organisation; not observed transactions; partly built on the CNIL figure. Treat as an upper reference, not as a price.",
       "reliability": "low"
+    },
+    {
+      "id": "asking_price.survey_demographics_us_2019",
+      "measure": "asking_price",
+      "applies_to": "allowing access to demographic data (question Q2)",
+      "kinds": [
+        "age_or_birthdate",
+        "sex_or_gender",
+        "origin"
+      ],
+      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "region": "US",
+      "value": {
+        "min": 10,
+        "mid": 77.5,
+        "max": 500
+      },
+      "sources": [
+        "winegar_sunstein_2019"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure."
+    },
+    {
+      "id": "asking_price.survey_identity_us_2019",
+      "measure": "asking_price",
+      "applies_to": "allowing access to identity data (question Q3)",
+      "kinds": [
+        "name",
+        "identifiers"
+      ],
+      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "region": "US",
+      "value": {
+        "min": 10,
+        "mid": 50,
+        "max": 225
+      },
+      "sources": [
+        "winegar_sunstein_2019"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure."
+    },
+    {
+      "id": "asking_price.survey_health_us_2019",
+      "measure": "asking_price",
+      "applies_to": "allowing access to health data (question Q4)",
+      "kinds": [
+        "special_categories"
+      ],
+      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "region": "US",
+      "value": {
+        "min": 29,
+        "mid": 100,
+        "max": 500
+      },
+      "sources": [
+        "winegar_sunstein_2019"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure."
     }
   ],
   "missing": [
     "Meta Europe revenue per person: not on the Q2 2026 slide; look for the regional revenue table and daily active people by region in the 10-K or the quarterly financial tables",
     "Value split by kind of data for the collector (platform values are 'all data'); per-kind market prices exist only for the US (OECD, Duke)",
     "Acquisti, John & Loewenstein 2013 numbers: the CMU PDF path returned 404",
-    "Winegar and Sunstein 2019: the 80 USD median, its period and the question asked; the publisher page shows an anti-bot challenge, text to be supplied by the project owner",
     "noyb study PDF and Prince et al. FTC slides: not found at the addresses found by search",
     "European broker prices per record: none in public independent sources found (EDPB Belgium study has none; BEUC figures are modelled)",
-    "Dark web price indices describe criminal markets, not legitimate collectors: use only as a separate, labelled context"
+    "Dark web price indices describe criminal markets, not legitimate collectors: use only as a separate, labelled context",
+    "Winegar and Sunstein 2019: period of the amounts asked (per month, per year or once) is not stated in the abstract or tables; check the survey wording in the full text"
   ]
 }

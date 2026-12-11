@@ -50,8 +50,8 @@
     "cnil_2025": {
       "title": "CNIL, Monetisation of personal data: how much is our data worth? (survey of 2,082 French residents)",
       "url": "https://www.cnil.fr/en/monetisation-personal-data-how-much-our-data-worth",
-      "year": 2025,
-      "checked": "not opened; figures from search summaries only"
+      "year": 2024,
+      "checked": "page read on 11 Dec 2026: online survey 18-23 Dec 2024, 2,082 French residents aged 15+; 65% willing to sell; most common valuation 10 to 30 EUR per month (28%); 6% below 1 EUR, 14% above 200 EUR; CNIL's supply-and-demand reading gives about 40 EUR per month per service and says the acceptance price is likely lower in practice"
     },
     "noyb_consent_or_pay_2025": {
       "title": "noyb, Consent or Pay study: user choice",
@@ -251,9 +251,9 @@
       "sources": [
         "cnil_2025"
       ],
-      "reliability": "low",
-      "status": "to_verify",
-      "method": "Most common selling-price band (10 to 30 EUR per month, 28% of respondents); the regulator also reads the answers as roughly 40 EUR per month per service; 35% would not sell at any price. France only, stated (not real) choices. mid left empty: no reported median."
+      "reliability": "medium",
+      "status": "sourced",
+      "method": "CNIL online survey (Dec 2024, 2,082 French residents, representative). Most common valuation band 10 to 30 EUR per month (28% of respondents); 35% would not sell at any price. CNIL's own reading of the supply and demand curves is about 40 EUR per month per service, which it says is probably an upper bound. France only, stated (not real) choices. Mid left empty: no median is reported on the page."
     },
     {
       "id": "asking_price.prince_location_2020",
@@ -302,8 +302,9 @@
     "Value split by kind of data (the table has no per-kind figure yet)",
     "Exchange rate source for USD to EUR",
     "Acquisti, John & Loewenstein 2013 numbers: the CMU PDF path returned 404; OECD 2013 methods page blocked by the site",
-    "EDPB data broker market study (2026): not opened, could be a European market_price source (needs edpb.europa.eu)",
     "Meta Europe revenue per user: regional ARPP is in Meta's earnings presentations (blocked by the site); Europe revenue of about 46.6 billion USD for 2025 was reported by a secondary summary",
-    "Dark web price indices (SOCRadar 2026: about 1 to 4 USD per generic record) describe criminal markets, not legitimate collectors: use only as a separate, labelled context"
+    "Dark web price indices (SOCRadar 2026: about 1 to 4 USD per generic record) describe criminal markets, not legitimate collectors: use only as a separate, labelled context",
+    "EDPB data broker market study: the guessed PDF path returned 404, find the real address on the EDPB site",
+    "noyb study PDF and Prince et al. FTC slides: not found at the addresses found by search (404 or anti-bot challenge); Springer page for Winegar and Sunstein shows an anti-bot challenge"
   ]
 }

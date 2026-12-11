@@ -103,7 +103,7 @@ Klin stays the source of these shared parts; the Box pins a version of them. A c
 - It sells nothing and sends nothing outside the house.
 
 ## Steps (proposed)
-0. **Shared parts ready:** N4S step 0 (value table) and the ledger format, in Klin. *Status 11 Dec 2026:* table in `extensions/n4s/data/values.json`, 18 values, 17 sourced (Duke, CNIL, OECD, Meta, BEUC, ECB rate, Winegar and Sunstein, noyb); no European per-record price in public sources (the EDPB broker study has none); ledger format not started.
+0. **Shared parts ready:** N4S step 0 (value table) and the ledger format, in Klin. *Status 11 Dec 2026:* table in `extensions/n4s/data/values.json`, 20 values, all sourced (Duke, CNIL, OECD, Meta, BEUC, ECB rate, Winegar and Sunstein, noyb, Prince); no European per-record price in public sources (the EDPB broker study has none); ledger format not started.
 1. **Prototype on the bench:** bridge, fail-open watchdog, measured speed, A/B switch. No ledger yet.
 2. **Ledger, record only:** devices, collectors, deduced kinds, value ranges, dashboard.
 3. **Recipient cards and taking back:** cards, device guides, GDPR requests.

@@ -60,10 +60,10 @@
       "checked": "read on 11 Dec 2026 (PDF): online experiment, 510 participants aged 16 to 65 from Austria; asked what a monthly ad-free subscription should cost; 60.7% of 507 valid answers say any amount is inappropriate; average 2.35 EUR in the executive summary, 2.53 EUR (SD 6.95) in the results chapter; lower when shown that sites earn 0.24 EUR per user per month from ads; authors warn no real cost or tracking was involved"
     },
     "prince_2020": {
-      "title": "Prince et al., discrete-choice study of the value of personal data (FTC PrivacyCon 2020), includes Germany",
+      "title": "Prince, How Much is Privacy Worth Around the World and Across Platforms? (PrivacyCon 2020, working paper March 2020)",
       "url": "https://www.ftc.gov/system/files/documents/public_events/1548288/privacycon-2020-jeffrey_prince.pdf",
       "year": 2020,
-      "checked": "not opened; figures from search summaries only"
+      "checked": "read in full (43-page PDF supplied by the project owner) on 11 Dec 2026: discrete-choice surveys on a ResearchNow panel in six countries (US, Mexico, Brazil, Colombia, Argentina, Germany), 325 completed surveys requested per country, platform and wording (15,600 in total), weighted by age and sex; amounts are what a platform would have to pay per month, in USD at purchasing power parity (Table 3)"
     },
     "edpb_brokers_2026": {
       "title": "Ruben d'Hauwers, Data Brokers Market Study (EDPB Support Pool of Experts; author's view, not the EDPB's position)",
@@ -281,19 +281,19 @@
       "kinds": [
         "location"
       ],
-      "unit": "USD per month",
-      "region": "DE+Americas",
+      "unit": "USD per month (PPP)",
+      "region": "six countries (average)",
       "value": {
-        "min": null,
+        "min": 0.99,
         "mid": 1.82,
-        "max": null
+        "max": 3.05
       },
       "sources": [
         "prince_2020"
       ],
       "reliability": "low",
-      "status": "to_verify",
-      "method": "Willingness to accept, discrete-choice experiment. Figure from search summary of the study; sample and period to confirm."
+      "status": "sourced",
+      "method": "Average payment demanded to let a platform share location data (Table 3): 1.82 USD per month across six countries, from 0.99 (Argentina) to 3.05 (Germany). Stated-choice survey, not real payments; the authors stress it is among the lowest values of all data types."
     },
     {
       "id": "asking_price.noyb_privacy_2025",
@@ -520,13 +520,52 @@
       "reliability": "low",
       "status": "sourced",
       "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure. Project decision of 11 Dec 2026: the amounts are treated as indicative one-off figures because the period is not stated."
+    },
+    {
+      "id": "asking_price.prince_location_de_2020",
+      "measure": "asking_price",
+      "applies_to": "letting a platform share location data",
+      "kinds": [
+        "location"
+      ],
+      "unit": "USD per month (PPP)",
+      "region": "DE",
+      "value": {
+        "min": 3.05,
+        "mid": 3.05,
+        "max": 3.05
+      },
+      "sources": [
+        "prince_2020"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "German average from Table 3 of the study: payment a platform would have to make per month to share this data with third parties. Stated-choice survey, PPP dollars; Germans' high value is largely driven by financial data."
+    },
+    {
+      "id": "asking_price.prince_bank_balance_de_2020",
+      "measure": "asking_price",
+      "applies_to": "letting a bank share the bank balance with third parties (financial data)",
+      "kinds": [],
+      "unit": "USD per month (PPP)",
+      "region": "DE",
+      "value": {
+        "min": 15.43,
+        "mid": 15.43,
+        "max": 15.43
+      },
+      "sources": [
+        "prince_2020"
+      ],
+      "reliability": "low",
+      "status": "sourced",
+      "method": "German average from Table 3 of the study: payment a platform would have to make per month to share this data with third parties. Stated-choice survey, PPP dollars; Germans' high value is largely driven by financial data."
     }
   ],
   "missing": [
     "Value split by kind of data for the collector (platform values are 'all data'); per-kind market prices exist only for the US (OECD, Duke)",
     "Acquisti, John & Loewenstein 2013 numbers: the CMU PDF path returned 404",
     "Dark web price indices describe criminal markets, not legitimate collectors: use only as a separate, labelled context",
-    "Prince et al. (FTC PrivacyCon 2020): figures (1.82 USD per month for location, 8.44 for a bank balance, Germany among six countries) come from a search summary; the slides need to be read by the project owner",
     "Accepted limits (project decision, 11 Dec 2026): Meta is used worldwide, not Europe; no public independent per-record price for Europe exists, European values are the modelled BEUC figure and the CNIL survey"
   ]
 }

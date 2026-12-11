@@ -1,16 +1,42 @@
 # Roadmap
 
-Durations are not guaranteed. Mobile and Tor must never delay the desktop V1.
+State on 11 Dec 2026. Durations are not guaranteed. Mobile and Tor must never delay the desktop V1. Details per item: `STATUS.md` (what is built and tested), `PROPOSALS.md` (P numbers, reasons), `adr/` (decisions). Legend: **Done** = built and tested on Firefox 160.0 headless, not yet in a shippable package; **Next** = chosen order; **Later** = not started.
 
-- **Phase 0 – Study and validation (2–4 weeks):** Firefox customisation study, uBlock Origin and WebExtensions tests, traffic/energy baseline, Ollama check. Output: prototype and final base decision.
-- **Phase 1 – Standard browser:** **native identity first (ADR 0011, `proposals/native-identity.md`: levels A and B at the start of the phase, level C together with the UI)**, UI, tabs/workspaces, bookmarks, dashboard, Privacy Engine, Extension Manager, Security Manager, local data. Also, from `PROPOSALS.md`: connections page (P8, step 3 switches), self-test (P7), lookalike warning (P14), honest private window (P22, as an extension), photo-metadata warning and removal (P6, P6+), expiring permissions (P23), DoH choice at first start (P4), privacy levels (P29), collection-attempt log (P30), charter (P36), presentation page (P37), password manager setup (P39).
-- **Phase 2 – Low impact:** Traffic Engine, tab suspension, traffic monitor, carbon monitor, saving mode.
-- **Phase 3 – Automation and AI:** Automation Engine, Ollama assistant, semantic search, Search Intelligence V2, Data Footprint Manager, including dormant accounts (P25), alias registry (P26), "Find me" (P27); "New identity" (P24, after containers P1); privacy check-up (P28); routing and exclusion rules (P32, P33) with the one-command own-VPN switch (P40); optional download scan (P41); source quality and ethics lists (P34, P35, with Search Intelligence V2); identity rotation (P31).
-- **Klin Independent Services (P42):** an extension, included and on from the first start. First release (hub + catalogue import) is built (`extensions/independent-services`); service transparency, federation and the local assistant follow Phases 3–4. Fediverse integration (P43) follows the first release: federated card fields, WebFinger and links on the user's action, one-instance exploration. See `proposals/klin-independent-services.md`.
-- **Phase 4 – Tor mode.** It is the base of the "Maximum" level (P29, formerly "Anonymous") and of routing rules (P32).
-- **Phase 5 – Mobile:** Android (GeckoView), local sync, iOS evaluation.
+## Where the project is
+Phase 0 is finished in practice: the base is decided (Firefox/Gecko, ADR 0001; Chromium set aside, ADR 0011) and about 20 extensions and the base config are built. **There is no installable Klin yet**: no build, no package, no own interface. The work now moves to Phase 1, starting with the identity.
 
-Search Intelligence V1 (domain filtering, sponsored results, duplicates, rules, original/modified view) ships with Phase 1–2.
-Note: AI is "Core" in the spec but scheduled in Phase 3; the roadmap wins.
+## Phase 0 – Study and validation: closed
+Done: Firefox customisation study, uBlock Origin and WebExtensions tests, storage benchmark (ADR 0003), Ollama check, signing route (ADR 0010), Greenweb bundled by the build (ADR 0004).
+Open leftovers, not blocking: traffic/energy baseline against stock Firefox (tools ready, measurement not done); per-site CPU/RAM privileged API; Tor client choice (C tor vs Arti).
 
-The full list of proposals, their status and the reasons behind each decision is in `PROPOSALS.md`. Already done in Phase 0 because they are configuration only: P0, P2, P5, P16a, P21 (see `config/prefs/klin.js`), plus working first versions of P7, P8 and P14.
+## Phase 1 – Standard browser (current)
+**1. Native identity (ADR 0011, accepted 11 Dec 2026; `proposals/native-identity.md`) – Next, first.** Order: scanner baseline on stock Firefox, level A (name, icons, installer, process, title bar, Mozilla links off), level B (strings, `about:` and error pages, crash/update screens), then level C (own interface, with the UI below). Stage 1 (theme, new tab, no onboarding) is done; `theme` and `newtab` still need signing.
+
+**2. First installable package – Next.** Build scripts (`build/`) that fetch Firefox, apply `config/`, `branding/`, `extensions/` and produce a Windows test package; owner reviews it on a real machine. Not done: no full package exists (STATUS, section 4).
+
+**3. Own interface (level C) – Later in Phase 1.** Tabs and toolbar, vertical tabs and workspaces (P1, containers), Klin settings page (replaces `about:preferences`; needed by the theme switch and the privacy levels), dashboard (P28 check-up), Extension Manager, Security Manager. Each patch needs an ADR.
+
+**Done (first versions):** base config (P0, P2, P3 weaker form, P5, P16a, P21); connections page steps 1–2 (P8); self-test (P7); lookalike warning (P14); photo privacy (P6, P6+); honest private window (P22); collection log (P30); presentation page (P37); privacy levels Standard/Advanced (P29, ADR 0007, real-site breakage not verified); alias registry (P26) and mail gateway guide (P44); username check (P38); first-start search choice; Independent Services first release (P42, catalogue list empty: licences not confirmed).
+
+**Still to do in Phase 1:** connections page step 3 (live switches, needs privileged code and an ADR); expiring permissions (P23); DoH choice screen (P4, ADR 0005: built but hidden until the sentences are checked against primary sources and it is wired to DoH); password manager setup (P39); charter approval (P36, draft in `CHARTER.md`); style follow-ups (Italian read-through, theme switch, logo PNGs); ADR for Advanced level and for the privileged time-zone helper; EU suspended-media list (domain table unverified, not offered).
+
+## Phase 2 – Low impact (Later)
+Traffic Engine, tab suspension, traffic monitor, carbon monitor (Greenweb is bundled; Klin's own monitor not built), saving mode, adaptive eco-mode (P9), media caps (P10, P11). Search Intelligence V1 ships in Phase 1–2.
+
+## Phase 3 – Automation and AI (Later)
+Automation Engine, Ollama assistant, semantic search, Search Intelligence V2, Data Footprint Manager with dormant accounts (P25), "Find me" (P27); "New identity" (P24, after containers P1); privacy check-up (P28); routing and exclusion rules (P32, P33) with the one-command own-VPN switch (P40, ADR 0009); optional download scan (P41); source quality and ethics lists (P34, P35); identity rotation (P31). AI is "Core" in the spec but scheduled here; the roadmap wins.
+
+## Side projects
+- **Klin Independent Services (P42, P43):** first release built. Next: licence check of candidate catalogues (needs open internet), then service transparency, federation and local assistant (Phases 3–4); Fediverse (P43) after the first release. Trust rule for signed catalogues needs an ADR before phase 4 of KIS.
+- **N4S – Not 4 Sale (P45), proposed 11 Dec 2026:** step 0 in progress (value table: 18 values, 16 sourced, 2 still `to_verify`; checker and methodology page in `extensions/n4s`). Nothing else built. Goes into Phase 3, with the Data Footprint Manager, after step 0 is closed and the owner confirms the open points.
+- **N4S Box (P46):** separate repository (`github.com/ciao-madesign/n4s`); outside Klin's phases. Proposal only.
+- **Geographic Traffic Controller:** system level, deferred; P32 in the browser comes first (ADR 0006).
+
+## Phase 4 – Tor mode (Later)
+Base of the "Maximum" level (P29) and of routing rules (P32). Separate module, isolated profile, own test cycle.
+
+## Phase 5 – Mobile (Later)
+Android (GeckoView), local sync, iOS evaluation.
+
+## Decisions waiting for the owner
+Review of the Italian text; charter approval; theme switch design; confirmation of N4S "record only" default wording; whether Phase 0 leftovers (energy baseline) must be done before the first package.

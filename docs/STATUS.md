@@ -3,18 +3,16 @@
 Read this first, in any new session. It is the single place that says where the project stands, who did what and what is open. Keep it current: update it in the same commit as the work it describes. Last update: 11 Dec 2026 (native identity: ADR 0011 proposed).
 
 ## 1. Sessions and branches
-State on 13 Nov 2026. **Everything from every branch is now merged in `claude/brave-ride-g0o4ze`** (the style session's branch). The other branches were not touched.
+State on 11 Dec 2026. **Default branch: `claude/inspiring-mccarthy-prcv1e`** (all earlier branches were merged into it by pull requests 1 to 42). Checked on 11 Dec 2026: every remote branch is contained in it, except two commits, which were merged into `claude/sweet-noether-vzpcbc` (this session's branch): `dazzling-shannon` (search-choice test message) and `n4s-step0e` (pull request 43, N4S survey values). Native identity work (ADR 0011) is on `sweet-noether`. Open: pull request from `sweet-noether` to the default branch, only when the owner asks.
 | Branch | What it holds | State |
 |---|---|---|
-| `claude/inspiring-mccarthy-prcv1e` | Default branch (Phase 0 base + `amazing-ritchie`, PR 1) | contained in this branch |
-| `claude/amazing-ritchie-9835ab` | Storage benchmark, Ollama check, probe, baseline tools, GTC proposal | merged (PR 1) |
-| `claude/pensive-archimedes-ahv43z` | Principles, proposals P0-P37, config, ten extensions with tests | contained in this branch |
-| `claude/zealous-maxwell-vxmbwg` | greenweb ADR (renumbered 0004), `extensions/carbon-monitor` | merged here; ADR renumbered |
-| `claude/brave-ride-g0o4ze` | Union of all the above, style session | **most complete line** |
+| `inspiring-mccarthy-prcv1e` | Default branch | up to date with all work to PR 42 |
+| `brave-ride`, `pensive-archimedes`, `amazing-ritchie`, `zealous-maxwell`, `dazzling-shannon`, `practical-hypatia` | Earlier sessions (style, proposals, benchmarks, greenweb, search choice) | merged; can be deleted by the owner |
+| `n4s-box`, `n4s-licence`, `n4s-step0`, `0b`, `0c`, `0d` | N4S sub-project | merged |
+| `n4s-step0e` | N4S survey values (PR 43, open) | merged into `sweet-noether` |
+| `sweet-noether-vzpcbc` | Native identity (ADR 0011), roadmap rewrite | current |
 
-Choices made while merging: the `webext` probe of the default branch was kept (it supports a real Ollama through `REAL_OLLAMA`; the other copy only differs in the mock model name). Python cache files were removed from git and ignored.
-
-Open reconciliation: bring this branch into the default branch (pull request, only when the owner asks).
+Note: ADR number 0008 does not exist on any branch (never committed); numbering continues at 0012.
 
 ## 2. Where things live
 `docs/` specification, architecture, roadmap, principles and audit (`PRINCIPLES.md`), proposals (`PROPOSALS.md`), connections audit (`CONNECTIONS.md`, generated), Phase 0 findings (`PHASE0.md`), decisions (`adr/`), this file. `config/` prefs and policies. `extensions/` one folder per module, each with a README that lists its **limits**. `tests/` acceptance tests and the shared Firefox driver. `build/` pinned third-party components, doc generator. `branding/` empty.

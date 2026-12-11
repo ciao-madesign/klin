@@ -9,6 +9,7 @@
 | 0005 | DNS over HTTPS: user choice, optional default | accepted | this branch |
 | 0006 | Routing and exclusion rules: browser level first | accepted | default branch |
 | 0007 | Privacy levels: how Standard, Advanced and Maximum are applied (time zone approximated inside the page) | accepted; real-site breakage not verified | this branch |
+| 0008 | (number never used on any branch) | – | – |
 | 0009 | Support program for the VPN command (level 2) and the download scan | accepted | this branch |
 | 0010 | Signing Klin's own extensions (Mozilla, unlisted, signed by the owner) | accepted | this branch |
 | 0011 | Native identity on Gecko (no Chromium; rebrand the whole visible surface) | proposed | this branch |

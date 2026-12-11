@@ -78,7 +78,7 @@ To see what an app or a page sends, the Box can act as a local proxy that opens 
 - Needs an ADR in the new repository before it is built.
 
 ## Hardware and placement
-- **Board:** two gigabit network ports, 2–4 GB of memory, eMMC or a good microSD. Candidates: FriendlyElec NanoPi R3S / R4S, Orange Pi R1 Plus LTS (models and prices to verify; about 40–70 €). Plus the A/B switch, power supply and case.
+- **Board:** two gigabit network ports, 2–4 GB of memory, eMMC or a good microSD. Candidates: FriendlyElec NanoPi R3S / R4S, Orange Pi R1 Plus LTS (models and prices to verify; about 40–70 €). Plus the A/B switch, power supply and case. *Note 11 Dec 2026:* first choice for the bench is the NanoPi R3S 1 GB; complete kit about 76 € (board 40 €), a 40 € bench is possible only with recovered parts and without the A/B switch; details in the Box repository, `docs/hardware.md`.
 - **Placement:** after the router, before the devices. In many Italian homes the ISP modem is also the Wi-Fi router: devices connected to its Wi-Fi would bypass the Box. Supported setup: ISP modem-router → Box → a Wi-Fi access point (or switch) for the house, with the modem's Wi-Fi turned off. The guide must explain this simply; it is the most likely installation mistake.
 - **Software (proposed):** Debian or Armbian, Linux bridge with nftables (bridge family) for the rules, passive reading of DNS answers and TLS host names, traffic classification (for example nDPI, licence to check), SQLite ledger, local web dashboard. Final choices in the new repository.
 
@@ -105,7 +105,7 @@ Klin stays the source of these shared parts; the Box pins a version of them. A c
 ## Steps (proposed)
 0. **Shared parts ready:** N4S step 0 (value table) and the ledger format, in Klin. *Status 11 Dec 2026:* table in `extensions/n4s/data/values.json`, 20 values, all sourced (Duke, CNIL, OECD, Meta, BEUC, ECB rate, Winegar and Sunstein, noyb, Prince); no European per-record price in public sources (the EDPB broker study has none); ledger format not started.
 1. **Prototype on the bench:** bridge, fail-open watchdog, measured speed, A/B switch. No ledger yet. *Status 11 Dec 2026:* plan and scripts prepared in the Box repository (`docs/step1-bench-plan.md`, `scripts/`), checked only by dry run; no real board test yet. Nothing in this step touches the browser extension, which stays in `extensions/n4s`.
-2. **Ledger, record only:** devices, collectors, deduced kinds, value ranges, dashboard.
+2. **Ledger, record only:** devices, collectors, deduced kinds, value ranges, dashboard. *Status 11 Dec 2026:* ledger, report and local dashboard written in the Box repository (`docs/step2-ledger-plan.md`) and tested with sample events; traffic capture not yet written. The Box keeps a copy of `values.json`, updated from here.
 3. **Recipient cards and taking back:** cards, device guides, GDPR requests.
 4. **Protection mode:** the switches, holding new collectors, notifications, pause, rules per category.
 5. **Link with N4S:** the browser extension sends its observations to the Box (local only, opt-in).

@@ -11,7 +11,7 @@ Run it first on a stock Firefox: the count is the baseline.
 ```bash
 python3 tests/acceptance/identity/scan.py PACKAGE_DIR --allowlist tests/acceptance/identity/allowlist.txt --visible
 ```
-Measured 11 Dec 2026 on Firefox 160.0 (Linux): stock Firefox 186 visible hits in 37 files; after `brand-package.py` 108 hits in 19 files, all in the allowlist with a reason (licences, other Mozilla products, developer pages, a few TODO).
+Measured 11 Dec 2026 on Firefox 160.0 (Linux): stock Firefox 186 visible hits in 37 files; after `brand-package.py` 93 hits in 16 files, all in the allowlist with a reason (licences, other Mozilla products, developer pages, a few TODO).
 
 Limits: reads text only, inside folders and archives (`omni.ja`, `.jar`, `.xpi`). It does not read executables or images: window title, icon, process name and installer pages are checked by the owner on a Windows package. A word found is not always visible to the user; the allowlist records each exception and why.
 

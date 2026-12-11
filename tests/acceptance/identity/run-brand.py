@@ -25,5 +25,17 @@ with Firefox(d, exe=exe) as ff:
     check("brand full name is Klin", r["full"] == "Klin", r)
     check("brand short name is Klin", r["short"] == "Klin", r)
     check("an error message says Klin (level B)", r["err"].startswith("Klin") and "Firefox" not in r["err"], r["err"])
+    r2 = ff.chrome_script("""const done = arguments[arguments.length - 1];
+      (async () => {
+        const { PlacesUtils } = ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs");
+        const found = [];
+        for (const g of [PlacesUtils.bookmarks.toolbarGuid, PlacesUtils.bookmarks.menuGuid, PlacesUtils.bookmarks.unfiledGuid]) {
+          await PlacesUtils.bookmarks.fetch({ parentGuid: g }, b => found.push(b.title));
+        }
+        const page = await fetch("about:mozilla").then(r => r.text()).catch(e => "ERR");
+        done({ bookmarks: found, page: page });
+      })();""")
+    check("a new profile has no default bookmarks", r2["bookmarks"] == [], r2["bookmarks"])
+    check("about:mozilla is an empty page", "Book of" not in r2["page"] and "<body></body>" in r2["page"], r2["page"][:80])
     print("info: appinfo.name=%r vendor=%r (compiled in, level A leaves them; see README)" % (r["name"], r["vendor"]))
 sys.exit(1 if fails else 0)

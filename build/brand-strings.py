@@ -67,9 +67,27 @@ def rewrite_lines(text, sep):
             out.append(say_klin(line))
     return "\n".join(out)
 
+# Pages that only advertise Mozilla are replaced, not renamed.
+EMPTY_BOOKMARKS = """<!DOCTYPE NETSCAPE-Bookmark-file-1>
+<html><head><meta charset="UTF-8"><title>Bookmarks</title></head>
+<body><h1>Bookmarks</h1><dl><p></dl></body></html>
+"""
+EMPTY_PAGE = '<!doctype html>\n<html><head><meta charset="utf-8"><title>Klin</title></head><body></body></html>\n'
+REPLACE = {"default-bookmarks.html": EMPTY_BOOKMARKS, "mozilla.html": EMPTY_PAGE}  # about:mozilla shows an empty page
+REMOVE = ("default-bookmarks.ftl", "aboutMozilla.ftl")  # strings of those two pages: no longer used
+
+def replace_pages(root):
+    n = 0
+    for f in list(root.rglob("*")):
+        if f.is_file() and f.name in REMOVE:
+            f.unlink(); n += 1
+        elif f.is_file() and f.name in REPLACE and "content" in f.as_posix():
+            f.write_text(REPLACE[f.name], encoding="utf-8"); n += 1
+    return n
+
 def rewrite_tree(root):
     root = pathlib.Path(root)
-    n = 0
+    n = replace_pages(root)
     for f in root.rglob("*"):
         if not f.is_file() or f.name in KEEP_FILES:
             continue

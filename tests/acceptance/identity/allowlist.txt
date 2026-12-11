@@ -12,10 +12,6 @@ LICENSE*  # licence texts
 */browser/safebrowsing/blockedSite.ftl  # TODO level C: links go to the help pages through app.support.baseURL; text still names the Mozilla service
 */buildconfig.html  # about:buildconfig: build log, links to the source
 */neterror/supportpages/time-errors.html  # licence comment
-*/default-bookmarks.html  # licence comment; TODO: ship no default bookmarks
-*/default-bookmarks.ftl  # TODO: ship no default bookmarks (Mozilla links)
-*/aboutMozilla.ftl  # about:mozilla easter egg: TODO remove the page
-*/mozilla.html  # about:mozilla easter egg: TODO remove the page
 */processTypes.ftl  # internal process name
 */aboutGlean.ftl  # about:glean (developer page)
 */perftools.ftl  # developer tools: address of the profiler

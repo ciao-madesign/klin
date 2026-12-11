@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Level A branding of an unpacked Firefox folder (ADR 0011): Klin's name in the interface strings,
+the main program renamed (klin.exe on Windows), the same name in application.ini.
+
+    python build/brand-package.py FIREFOX_DIR
+
+Changes (in the folder you give, so use a copy):
+- browser/omni.ja: brand.properties and brand.ftl say Klin / Klin Project (the window title, About, menus use these).
+  The archive is rewritten as a normal zip (Firefox reads it fine; tested on Linux).
+- firefox(.exe) -> klin(.exe); on Windows also removes private_browsing.exe's Firefox name only by renaming (see TODO).
+- application.ini: Name, RemotingName, Vendor.
+NOT done here (needs the Windows package, see docs/proposals/native-identity.md): the icon inside the .exe,
+installer, shortcuts, the logo images in omni.ja, the text of the other strings (level B).
+"""
+import os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
+
+PROPS = "brandShorterName=Klin\nbrandShortName=Klin\nbrandFullName=Klin\n"
+FTL = ("-brand-shorter-name = Klin\n-brand-short-name = Klin\n-brand-shortcut-name = Klin\n"
+       "-brand-full-name = Klin\n-brand-product-name = Klin\n-vendor-short-name = Klin Project\n"
+       "trademarkInfo = Klin is free software.\n")
+FILES = {"chrome/en-US/locale/branding/brand.properties": PROPS,
+         "localization/en-US/branding/brand.ftl": FTL}
+
+def repack(omni):
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="klin-omni-"))
+    # omni.ja has a prefix that Python's zipfile rejects; unzip copes with it
+    subprocess.run(["unzip", "-qq", "-o", str(omni), "-d", str(tmp)], stderr=subprocess.DEVNULL)
+    for name, text in FILES.items():
+        f = tmp / name
+        if not f.exists():
+            sys.exit("missing %s in %s: not Firefox 160 en-US?" % (name, omni))
+        f.write_text(text)
+    out = omni.with_suffix(".new")
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(tmp.rglob("*")):
+            if p.is_file():
+                z.write(p, p.relative_to(tmp).as_posix())
+    out.replace(omni)
+    shutil.rmtree(tmp)
+
+def main(argv):
+    if len(argv) != 2:
+        sys.exit(__doc__)
+    ff = pathlib.Path(argv[1]).resolve()
+    exe = "firefox.exe" if (ff / "firefox.exe").exists() else "firefox"
+    if not (ff / exe).exists():
+        sys.exit("firefox not found in %s" % ff)
+    repack(ff / "browser" / "omni.ja")
+    ini = ff / "application.ini"
+    if ini.exists():
+        t = ini.read_text()
+        t = re.sub(r"(?m)^Vendor=.*$", "Vendor=Klin", t)
+        t = re.sub(r"(?m)^Name=.*$", "Name=Klin", t)
+        t = re.sub(r"(?m)^RemotingName=.*$", "RemotingName=klin", t)
+        ini.write_text(t)
+    new = "klin.exe" if exe.endswith(".exe") else "klin"
+    (ff / exe).rename(ff / new)
+    if not exe.endswith(".exe") and (ff / "firefox-bin").exists():  # Linux launcher starts <name>-bin
+        (ff / "firefox-bin").rename(ff / "klin-bin")
+    print("Branded: %s -> %s, strings and application.ini updated." % (exe, new))
+
+if __name__ == "__main__":
+    main(sys.argv)

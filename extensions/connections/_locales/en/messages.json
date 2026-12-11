@@ -188,6 +188,24 @@
   "e_addon_updates_name": {
     "message": "Add-on metadata and updates"
   },
+  "e_addon_search_purpose": {
+    "message": "Only when you search for or open an extension in the add-ons page: asks the Mozilla add-ons catalog for the results."
+  },
+  "e_addon_search_sees": {
+    "message": "Your IP address and what you search for."
+  },
+  "e_addon_search_decision": {
+    "message": "Keep. Klin uses the Mozilla add-ons catalog (owner decision, 11 Dec 2026). No recommendations are fetched on their own."
+  },
+  "e_addon_search_ifOff": {
+    "message": "The search box in the add-ons page finds nothing."
+  },
+  "e_addon_search_note": {
+    "message": "Set it to an empty string."
+  },
+  "e_addon_search_name": {
+    "message": "Add-on search"
+  },
   "e_amo_install_purpose": {
     "message": "First start only: downloads uBlock Origin, as required by the Klin policy."
   },

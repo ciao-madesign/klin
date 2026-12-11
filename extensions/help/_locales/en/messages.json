@@ -1,0 +1,59 @@
+{
+  "name": {
+    "message": "Klin Help"
+  },
+  "description": {
+    "message": "Help pages that come with the browser. They load nothing from the internet."
+  },
+  "h_title": {
+    "message": "Klin help"
+  },
+  "h_h": {
+    "message": "Help"
+  },
+  "h_lead": {
+    "message": "Everything here is part of the browser and works without a connection. Pick a topic."
+  },
+  "h_foot": {
+    "message": "This page is part of the browser. It loads nothing from the internet."
+  },
+  "t_tracking_h": {
+    "message": "Tracking and advertising"
+  },
+  "t_tracking_p": {
+    "message": "Klin blocks ads and known trackers. A tracker is a script that follows you from site to site. Klin also keeps each site's cookies apart, and adds noise to fingerprinting: recognising you by the traits of your device. You become **harder to follow**. Klin does not make you anonymous: sites still see your IP address, and your provider still sees which sites you contact."
+  },
+  "t_cookies_h": {
+    "message": "Cookies"
+  },
+  "t_cookies_p": {
+    "message": "A cookie is a small note a site keeps in your browser. In Klin each site has its own cookies. Other sites cannot read them, so cookies cannot follow you from one site to the next. A site asks you to log in every time? Check that you did not choose to clear data on closing."
+  },
+  "t_levels_h": {
+    "message": "Protection levels"
+  },
+  "t_levels_p": {
+    "message": "Klin starts at **Standard**, so sites keep working. **Advanced** also hides your time zone, and some sites may stop working. Change level with the **Privacy level** button in the toolbar. It also says what each level does not hide."
+  },
+  "t_connections_h": {
+    "message": "What the browser connects to"
+  },
+  "t_connections_p": {
+    "message": "Klin lists every connection the browser makes by itself, and why. Open the **Klin connections** button in the toolbar. A connection missing from the list is a defect. Report it."
+  },
+  "t_passwords_h": {
+    "message": "Passwords and your data"
+  },
+  "t_passwords_p": {
+    "message": "Klin has no account and no cloud. Passwords, history and bookmarks stay in your profile folder, on this computer. Nothing is sent to Klin or to anyone else, and nothing is synchronised. Delete the folder and everything is gone. Nobody can give it back: make your own copy."
+  },
+  "t_broken_h": {
+    "message": "A site does not work"
+  },
+  "t_broken_p": {
+    "message": "Reload the page. If you chose Advanced, go back to **Standard**. Still wrong? The blocker may be hiding a part the page needs. Use the blocker button in the toolbar to switch it off for that site only."
+  },
+  "h_all": {
+    "message": "All topics"
+  }
+}

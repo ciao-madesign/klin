@@ -1,0 +1,23 @@
+# One glob per line, then "# reason". Empty until a real package is scanned.
+# Add only: licence texts, code comments, the user agent. Never visible strings.
+LICENSE*  # licence texts
+*/LICENSE*  # licence texts
+# Level B, 11 Dec 2026. Each line is a file where the words stay, with the reason. Checked by reading the lines (python3 tests/acceptance/identity/scan.py DIR --visible).
+*/license.html  # licence text: the law asks to keep the names
+*/viewer.html  # PDF viewer copyright line
+*/toolkit/branding/brandings.ftl  # names of other Mozilla products (Relay, VPN, Monitor...): disabled in Klin, never shown
+*/browser/appExtensionFields.ftl  # name of a built-in Firefox theme, not shown (Klin has its own theme)
+*/policies-descriptions.ftl  # names of enterprise policies (identifiers)
+*/aboutdebugging.ftl  # about Firefox for Android: a statement about another product
+*/browser/safebrowsing/blockedSite.ftl  # TODO level C: links go to the help pages through app.support.baseURL; text still names the Mozilla service
+*/buildconfig.html  # about:buildconfig: build log, links to the source
+*/neterror/supportpages/time-errors.html  # licence comment
+*/processTypes.ftl  # internal process name
+*/aboutGlean.ftl  # about:glean (developer page)
+*/perftools.ftl  # developer tools: address of the profiler
+*/preferences/connection.ftl  # example proxy list
+*/pipnss.properties  # certificate store maker id
+*/aboutAddons.ftl  # the add-ons search box names addons.mozilla.org: Klin uses that catalog (owner decision 11 Dec 2026, listed in the connections page)
+*/preferences/preferences.ftl  # sync-mobile-promo: Sync is off
+*/welcome@klin.xpi!/page/index.html   # "Built on Firefox, so it gets its security fixes": true statement, not a claim of identity
+*/welcome@klin.xpi!/page/greenweb.html   # Greenweb works in other browsers, Firefox included: a factual list

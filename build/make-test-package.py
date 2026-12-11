@@ -18,7 +18,7 @@ SHA512 = "d8775c051cc5f5330386a002fec915d2d057b33bbf7e19037d9f65f094d651f63e2302
 
 def find_firefox(base):
     for p in [base, base / "core"] + [d for d in base.iterdir() if d.is_dir()]:
-        if (p / ("firefox.exe" if os.name == "nt" else "firefox")).exists():
+        if (p / ("firefox.exe" if os.name == "nt" else "firefox")).is_file():
             return p
     sys.exit("firefox not found in %s" % base)
 
@@ -53,8 +53,11 @@ def main(argv):
     spec = importlib.util.spec_from_file_location("bundle", ROOT / "build/bundle-third-party.py")
     bundle = importlib.util.module_from_spec(spec); spec.loader.exec_module(bundle)
     bundle.main(["bundle", str(ff)])
+    bp = importlib.util.spec_from_file_location("brand", ROOT / "build/brand-package.py")
+    brand = importlib.util.module_from_spec(bp); bp.loader.exec_module(brand)
+    brand.main(["brand", str(ff)])  # Klin name in the strings, program renamed (klin.exe)
     rel = ff.relative_to(out)
-    (out / "Klin.bat").write_text('@echo off\r\nstart "" "%~dp0' + str(rel / "firefox.exe") + '" -no-remote -profile "%~dp0KlinProfile"\r\n')
+    (out / "Klin.bat").write_text('@echo off\r\nstart "" "%~dp0' + str(rel / "klin.exe") + '" -no-remote -profile "%~dp0KlinProfile"\r\n')
     (out / "KlinProfile").mkdir(exist_ok=True)
     print("\nDone. Start Klin with: %s" % (out / "Klin.bat"))
 

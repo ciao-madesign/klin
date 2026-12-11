@@ -10,9 +10,13 @@ Changes (in the folder you give, so use a copy):
 - firefox(.exe) -> klin(.exe); on Windows also removes private_browsing.exe's Firefox name only by renaming (see TODO).
 - application.ini: Name, RemotingName, Vendor.
 NOT done here (needs the Windows package, see docs/proposals/native-identity.md): the icon inside the .exe,
-installer, shortcuts, the logo images in omni.ja, the text of the other strings (level B).
+installer, shortcuts, the logo images in omni.ja, 
 """
-import os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
+import importlib.util, os, pathlib, re, shutil, subprocess, sys, tempfile, zipfile
+
+_spec = importlib.util.spec_from_file_location("brand_strings", pathlib.Path(__file__).with_name("brand-strings.py"))
+brand_strings = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(brand_strings)
 
 PROPS = "brandShorterName=Klin\nbrandShortName=Klin\nbrandFullName=Klin\n"
 FTL = ("-brand-shorter-name = Klin\n-brand-short-name = Klin\n-brand-shortcut-name = Klin\n"
@@ -30,18 +34,20 @@ IMAGES.update({B + "about-logo.png": "branding/icons/about-logo.png", B + "about
                B + "document.ico": "branding/icons/klin.ico", B + "about-logo.svg": "branding/klin-logo.svg",
                B + "about-wordmark.svg": "branding/klin-logo.svg", B + "firefox-wordmark.svg": "branding/klin-logo.svg"})
 
-def repack(omni):
+def repack(omni, main=True):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="klin-omni-"))
     # omni.ja has a prefix that Python's zipfile rejects; unzip copes with it
     subprocess.run(["unzip", "-qq", "-o", str(omni), "-d", str(tmp)], stderr=subprocess.DEVNULL)
-    for name, text in FILES.items():
+    for name, text in (FILES.items() if main else ()):
         f = tmp / name
         if not f.exists():
             sys.exit("missing %s in %s: not Firefox 160 en-US?" % (name, omni))
         f.write_text(text)
-    for name, src in IMAGES.items():
+    for name, src in (IMAGES.items() if main else ()):
         if (tmp / name).exists():
             shutil.copy(ROOT / src, tmp / name)
+    changed = brand_strings.rewrite_tree(tmp)  # level B: the visible text (after brand.ftl, which stays as written above)
+    print("  %s: %d text files rewritten" % (omni.name, changed))
     out = omni.with_suffix(".new")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(tmp.rglob("*")):
@@ -76,6 +82,8 @@ def main(argv):
     if not (ff / exe).exists():
         sys.exit("firefox not found in %s" % ff)
     repack(ff / "browser" / "omni.ja")
+    if (ff / "omni.ja").exists():
+        repack(ff / "omni.ja", main=False)
     ini = ff / "application.ini"
     if ini.exists():
         t = ini.read_text()

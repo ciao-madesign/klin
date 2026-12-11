@@ -19,9 +19,11 @@ exe = "klin.exe" if (pathlib.Path(d) / "klin.exe").exists() else "klin"
 with Firefox(d, exe=exe) as ff:
     r = ff.chrome_script("""const done = arguments[arguments.length - 1];
       const b = Services.strings.createBundle("chrome://branding/locale/brand.properties");
-      done({full: b.GetStringFromName("brandFullName"), short: b.GetStringFromName("brandShortName"),
+      const e = Services.strings.createBundle("chrome://global/locale/appstrings.properties");
+      done({err: e.GetStringFromName("fileNotFound"), full: b.GetStringFromName("brandFullName"), short: b.GetStringFromName("brandShortName"),
             name: Services.appinfo.name, vendor: Services.appinfo.vendor});""")
     check("brand full name is Klin", r["full"] == "Klin", r)
     check("brand short name is Klin", r["short"] == "Klin", r)
+    check("an error message says Klin (level B)", r["err"].startswith("Klin") and "Firefox" not in r["err"], r["err"])
     print("info: appinfo.name=%r vendor=%r (compiled in, level A leaves them; see README)" % (r["name"], r["vendor"]))
 sys.exit(1 if fails else 0)

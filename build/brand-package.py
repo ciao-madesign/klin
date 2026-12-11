@@ -6,7 +6,7 @@ the main program renamed (klin.exe on Windows), the same name in application.ini
 
 Changes (in the folder you give, so use a copy):
 - browser/omni.ja: brand.properties and brand.ftl say Klin / Klin Project (the window title, About, menus use these).
-  The archive is rewritten as a normal zip (Firefox reads it fine; tested on Linux).
+  The logo and icon images there are replaced with branding/icons (run build/make-icons.py first). The archive is rewritten as a normal zip (Firefox reads it fine; tested on Linux).
 - firefox(.exe) -> klin(.exe); on Windows also removes private_browsing.exe's Firefox name only by renaming (see TODO).
 - application.ini: Name, RemotingName, Vendor.
 NOT done here (needs the Windows package, see docs/proposals/native-identity.md): the icon inside the .exe,
@@ -21,6 +21,15 @@ FTL = ("-brand-shorter-name = Klin\n-brand-short-name = Klin\n-brand-shortcut-na
 FILES = {"chrome/en-US/locale/branding/brand.properties": PROPS,
          "localization/en-US/branding/brand.ftl": FTL}
 
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+B = "chrome/browser/content/branding/"
+# omni.ja file -> Klin file (made by build/make-icons.py; wordmarks use the logo until Klin has one)
+IMAGES = {B + "icon%d.png" % n: "branding/icons/icon%d.png" % n for n in (16, 32, 48, 64, 128)}
+IMAGES.update({B + "about-logo.png": "branding/icons/about-logo.png", B + "about-logo@2x.png": "branding/icons/about-logo@2x.png",
+               B + "about-logo-private.png": "branding/icons/about-logo.png", B + "about-logo-private@2x.png": "branding/icons/about-logo@2x.png",
+               B + "document.ico": "branding/icons/klin.ico", B + "about-logo.svg": "branding/klin-logo.svg",
+               B + "about-wordmark.svg": "branding/klin-logo.svg", B + "firefox-wordmark.svg": "branding/klin-logo.svg"})
+
 def repack(omni):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="klin-omni-"))
     # omni.ja has a prefix that Python's zipfile rejects; unzip copes with it
@@ -30,6 +39,9 @@ def repack(omni):
         if not f.exists():
             sys.exit("missing %s in %s: not Firefox 160 en-US?" % (name, omni))
         f.write_text(text)
+    for name, src in IMAGES.items():
+        if (tmp / name).exists():
+            shutil.copy(ROOT / src, tmp / name)
     out = omni.with_suffix(".new")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(tmp.rglob("*")):

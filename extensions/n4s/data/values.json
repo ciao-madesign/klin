@@ -54,10 +54,10 @@
       "checked": "page read on 11 Dec 2026: online survey 18-23 Dec 2024, 2,082 French residents aged 15+; 65% willing to sell; most common valuation 10 to 30 EUR per month (28%); 6% below 1 EUR, 14% above 200 EUR; CNIL's supply-and-demand reading gives about 40 EUR per month per service and says the acceptance price is likely lower in practice"
     },
     "noyb_consent_or_pay_2025": {
-      "title": "noyb, Consent or Pay study: user choice",
-      "url": "https://noyb.eu/sites/default/files/2025-12/noyb_Consent_or Pay_Study_User_Choice.pdf",
+      "title": "Naderer, Genuine Choices in Pay or Okay (report commissioned by noyb, 2025)",
+      "url": "https://noyb.eu/sites/default/files/2025-12/noyb_Consent_or%20Pay_Study_User_Choice.pdf",
       "year": 2025,
-      "checked": "not opened; figures from search summaries only; authors warn it likely overestimates willingness to pay"
+      "checked": "read on 11 Dec 2026 (PDF): online experiment, 510 participants aged 16 to 65 from Austria; asked what a monthly ad-free subscription should cost; 60.7% of 507 valid answers say any amount is inappropriate; average 2.35 EUR in the executive summary, 2.53 EUR (SD 6.95) in the results chapter; lower when shown that sites earn 0.24 EUR per user per month from ads; authors warn no real cost or tracking was involved"
     },
     "prince_2020": {
       "title": "Prince et al., discrete-choice study of the value of personal data (FTC PrivacyCon 2020), includes Germany",
@@ -199,7 +199,7 @@
       "measure": "asking_price",
       "applies_to": "allowing access to personal data in general (question Q1 of the survey)",
       "kinds": [],
-      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "unit": "USD, taken as a one-off amount (indicative; the source does not state the period)",
       "region": "US",
       "value": {
         "min": 10,
@@ -211,7 +211,7 @@
       ],
       "reliability": "low",
       "status": "sourced",
-      "method": "Median amount asked to allow access (Table 2, answers capped at 25,000 USD); min and max are the 25th and 75th percentiles, not extremes. Survey of 2,416 Americans. The same people would pay a median of 5 USD per month to keep the data private: the authors call the gap a superendowment effect and say neither figure is a reliable guide to welfare. Means are dominated by extreme answers and are not used."
+      "method": "Median amount asked to allow access (Table 2, answers capped at 25,000 USD); min and max are the 25th and 75th percentiles, not extremes. Survey of 2,416 Americans. The same people would pay a median of 5 USD per month to keep the data private: the authors call the gap a superendowment effect and say neither figure is a reliable guide to welfare. Means are dominated by extreme answers and are not used. Project decision of 11 Dec 2026: the amounts are treated as indicative one-off figures because the period is not stated."
     },
     {
       "id": "market_price.addon_age_or_birthdate_2023",
@@ -298,12 +298,12 @@
     {
       "id": "asking_price.noyb_privacy_2025",
       "measure": "asking_price",
-      "applies_to": "value placed on not being tracked (consent-or-pay choice)",
+      "applies_to": "reasonable monthly price of an ad-free, untracked subscription to a media service",
       "kinds": [],
-      "unit": "EUR",
-      "region": "EU",
+      "unit": "EUR per month",
+      "region": "AT",
       "value": {
-        "min": null,
+        "min": 0,
         "mid": 2.35,
         "max": null
       },
@@ -311,8 +311,8 @@
         "noyb_consent_or_pay_2025"
       ],
       "reliability": "low",
-      "status": "to_verify",
-      "method": "Average value reached by participants in a lab-style study; authors say it probably overstates willingness to pay because there was no real cost, and it fell when people were shown average advertising revenue per user. Unit and period to confirm."
+      "status": "sourced",
+      "method": "Average of what participants called an appropriate monthly subscription price (Austria, n=510, online experiment). The report states 2.35 EUR in the summary and 2.53 EUR in the results chapter: the lower is used. Min 0 because more than 60% called any price inappropriate. No real payment or tracking was involved, so it probably overstates willingness to pay; it measures a subscription price, not the value of the data."
     },
     {
       "id": "collector_value.platform_arpp_last4q_2026",
@@ -464,7 +464,7 @@
         "sex_or_gender",
         "origin"
       ],
-      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "unit": "USD, taken as a one-off amount (indicative; the source does not state the period)",
       "region": "US",
       "value": {
         "min": 10,
@@ -476,7 +476,7 @@
       ],
       "reliability": "low",
       "status": "sourced",
-      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure."
+      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure. Project decision of 11 Dec 2026: the amounts are treated as indicative one-off figures because the period is not stated."
     },
     {
       "id": "asking_price.survey_identity_us_2019",
@@ -486,7 +486,7 @@
         "name",
         "identifiers"
       ],
-      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "unit": "USD, taken as a one-off amount (indicative; the source does not state the period)",
       "region": "US",
       "value": {
         "min": 10,
@@ -498,7 +498,7 @@
       ],
       "reliability": "low",
       "status": "sourced",
-      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure."
+      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure. Project decision of 11 Dec 2026: the amounts are treated as indicative one-off figures because the period is not stated."
     },
     {
       "id": "asking_price.survey_health_us_2019",
@@ -507,7 +507,7 @@
       "kinds": [
         "special_categories"
       ],
-      "unit": "USD (amount asked; period not stated in the abstract and tables)",
+      "unit": "USD, taken as a one-off amount (indicative; the source does not state the period)",
       "region": "US",
       "value": {
         "min": 29,
@@ -519,16 +519,14 @@
       ],
       "reliability": "low",
       "status": "sourced",
-      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure."
+      "method": "Median amount asked to allow access when the data is described as such (Table 2, capped at 25,000 USD); min and max are the 25th and 75th percentiles. People asked far more for health data than for demographic data. Same survey and limits as the general figure. Project decision of 11 Dec 2026: the amounts are treated as indicative one-off figures because the period is not stated."
     }
   ],
   "missing": [
-    "Meta Europe revenue per person: not on the Q2 2026 slide; look for the regional revenue table and daily active people by region in the 10-K or the quarterly financial tables",
     "Value split by kind of data for the collector (platform values are 'all data'); per-kind market prices exist only for the US (OECD, Duke)",
     "Acquisti, John & Loewenstein 2013 numbers: the CMU PDF path returned 404",
-    "noyb study PDF and Prince et al. FTC slides: not found at the addresses found by search",
-    "European broker prices per record: none in public independent sources found (EDPB Belgium study has none; BEUC figures are modelled)",
     "Dark web price indices describe criminal markets, not legitimate collectors: use only as a separate, labelled context",
-    "Winegar and Sunstein 2019: period of the amounts asked (per month, per year or once) is not stated in the abstract or tables; check the survey wording in the full text"
+    "Prince et al. (FTC PrivacyCon 2020): figures (1.82 USD per month for location, 8.44 for a bank balance, Germany among six countries) come from a search summary; the slides need to be read by the project owner",
+    "Accepted limits (project decision, 11 Dec 2026): Meta is used worldwide, not Europe; no public independent per-record price for Europe exists, European values are the modelled BEUC figure and the CNIL survey"
   ]
 }

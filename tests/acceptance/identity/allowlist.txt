@@ -19,3 +19,5 @@ LICENSE*  # licence texts
 */pipnss.properties  # certificate store maker id
 */aboutAddons.ftl  # the add-ons search box names addons.mozilla.org: Klin uses that catalog (owner decision 11 Dec 2026, listed in the connections page)
 */preferences/preferences.ftl  # sync-mobile-promo: Sync is off
+*/welcome@klin.xpi!/page/index.html   # "Built on Firefox, so it gets its security fixes": true statement, not a claim of identity
+*/welcome@klin.xpi!/page/greenweb.html   # Greenweb works in other browsers, Firefox included: a factual list

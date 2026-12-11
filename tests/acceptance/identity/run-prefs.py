@@ -19,7 +19,9 @@ prefs = {m.group(1): json.loads(m.group(2)) for m in re.finditer(r'^pref\("([^"]
 print("%d prefs in the level A block" % len(prefs))
 
 fails = []
-with Firefox(sys.argv[1], prefs=prefs) as ff:
+d = pathlib.Path(sys.argv[1])
+exe = "klin.exe" if (d / "klin.exe").exists() else ("klin" if (d / "klin").exists() else None)
+with Firefox(sys.argv[1], prefs=prefs, **({"exe": exe} if exe else {})) as ff:
     for name, want in prefs.items():
         got = ff.chrome_script("const done = arguments[arguments.length - 1]; "
                                "const t = Services.prefs.getPrefType(%s); "

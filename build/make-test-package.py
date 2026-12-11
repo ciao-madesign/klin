@@ -18,7 +18,7 @@ SHA512 = "d8775c051cc5f5330386a002fec915d2d057b33bbf7e19037d9f65f094d651f63e2302
 
 def find_firefox(base):
     for p in [base, base / "core"] + [d for d in base.iterdir() if d.is_dir()]:
-        if (p / ("firefox.exe" if os.name == "nt" else "firefox")).exists():
+        if (p / ("firefox.exe" if os.name == "nt" else "firefox")).is_file():
             return p
     sys.exit("firefox not found in %s" % base)
 

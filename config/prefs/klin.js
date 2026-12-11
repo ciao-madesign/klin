@@ -75,3 +75,20 @@ pref("browser.tabs.groups.smart.enabled", false);
 // Klin has its own first start (extensions/welcome): no "Welcome to Firefox" screen, which also talks about data sent to Mozilla.
 pref("browser.aboutwelcome.enabled", false);
 pref("browser.startup.homepage_override.mstone", "ignore");
+
+// --- Native identity, level A (ADR 0011): Mozilla pages, promotions and report services off. Names checked in Firefox 160.0 defaults. ---
+pref("browser.preferences.moreFromMozilla", false);                   // "More from Mozilla" section in settings
+pref("browser.contentblocking.report.lockwise.enabled", false);       // protection report: password-manager card
+pref("browser.contentblocking.report.show_mobile_app", false);        // protection report: phone app promo
+pref("browser.contentblocking.report.hide_vpn_banner", true);         // protection report: VPN banner
+pref("browser.contentblocking.report.vpn.url", "");
+pref("browser.contentblocking.report.vpn-promo.url", "");
+pref("browser.crashReports.unsubmittedCheck.enabled", false);         // no "send crash report" prompt
+pref("breakpad.reportURL", "");                                       // crash-stats.mozilla.org
+pref("app.feedback.baseURL", "");                                     // ideas.mozilla.org
+pref("browser.uitour.enabled", false);                                // Mozilla web pages cannot drive the interface
+pref("browser.uitour.url", "");
+pref("browser.discovery.enabled", false);                             // personalised add-on suggestions
+pref("extensions.getAddons.cache.enabled", false);                    // add-on metadata fetched from Mozilla
+pref("browser.search.searchEnginesURL", "");                          // Mozilla's search-engine add-ons page
+pref("app.shield.optoutstudies.enabled", false);                      // studies (also off by policy)

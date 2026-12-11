@@ -1,0 +1,4 @@
+# One glob per line, then "# reason". Empty until a real package is scanned.
+# Add only: licence texts, code comments, the user agent. Never visible strings.
+LICENSE*  # licence texts
+*/LICENSE*  # licence texts

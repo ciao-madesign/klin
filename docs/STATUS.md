@@ -59,6 +59,10 @@ Standard is the default level; privacy comes first, then low impact, then securi
 
 - **Klin Independent Services (KIS, P42):** accepted by the owner on 17 Nov 2026 (decisions in `docs/proposals/klin-independent-services.md`). Before the first release offers any catalogue address, the licence of each candidate must be checked (not done). Signature trust rule: ADR before phase 4. Fediverse (P43, part 2 of the same file) accepted the same day, built after the first release: ActivityPub first, links only on the user's action, no social client.
 
+- **N4S – Not 4 Sale (P45), proposed 11 Dec 2026:** a sub-project of Klin, no data market. Owner decisions (same day): only kinds of data stored, simple password encryption, record-only by default with an ask-first switch, sensitive personal data first, Italy/EU values. Proposal in `docs/proposals/n4s.md`; folder `extensions/n4s` holds only a README. First step: the value table with verified sources.
+
+- **N4S Box (P46), proposed 11 Dec 2026:** home network spin-off of N4S, a two-port board as a bridge between router and devices. Owner decisions (same day): full mode (in the path of the traffic), record only by default, protection mode with one switch, immediate bypass (fail-open plus a mechanical A/B switch), never a weakness of the network or an obstacle to browsing. Code in a separate repository, `github.com/ciao-madesign/n4s` (Box only; the N4S extension stays in `extensions/n4s`). Proposal in `docs/proposals/n4s-box.md`.
+
 ## 6. Pitfalls found (read before changing things)
 - **Unsigned extensions cannot be installed permanently in Firefox release.** Every Klin extension must be signed (unlisted, free) or the build must use another route; see ADR 0004. Until then they only run as temporary installs in tests. Update 14 Nov 2026: all Klin extensions are now signed (ADR 0010) and bundled by `build/bundle-third-party.py`; tested on Firefox 160.0 that `onInstalled` fires at the first start (the welcome page opens) and that the `private_browsing` policy grant works for the honest private window.
 - Prefs go in `browser/defaults/preferences/`, not `defaults/pref/`.

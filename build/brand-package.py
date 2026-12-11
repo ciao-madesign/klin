@@ -50,6 +50,24 @@ def repack(omni):
     out.replace(omni)
     shutil.rmtree(tmp)
 
+RCEDIT_URL = "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe"
+RCEDIT_SHA256 = "3e7801db1a5edbec91b49a24a094aad776cb4515488ea5a4ca2289c400eade2a"  # computed on download 11 Dec 2026, not from a publisher checksum
+
+def set_exe_identity(exe):
+    """Windows only: icon and version info inside klin.exe (rcedit, MIT, downloaded at build time only, sha256 pinned)."""
+    import hashlib, urllib.request
+    tool = ROOT / "build" / ".cache" / "rcedit-x64.exe"
+    tool.parent.mkdir(exist_ok=True)
+    if not tool.exists():
+        urllib.request.urlretrieve(RCEDIT_URL, tool)
+    if hashlib.sha256(tool.read_bytes()).hexdigest() != RCEDIT_SHA256:
+        tool.unlink(); sys.exit("FAIL: rcedit sha256 differs from the pin. Nothing changed.")
+    cmd = [str(tool), str(exe), "--set-icon", str(ROOT / "branding/icons/klin.ico")]
+    for k, v in (("FileDescription", "Klin"), ("ProductName", "Klin"), ("CompanyName", "Klin Project"),
+                 ("InternalName", "klin"), ("OriginalFilename", "klin.exe"), ("LegalCopyright", "")):
+        cmd += ["--set-version-string", k, v]
+    subprocess.run(cmd, check=True)
+
 def main(argv):
     if len(argv) != 2:
         sys.exit(__doc__)
@@ -69,6 +87,10 @@ def main(argv):
     (ff / exe).rename(ff / new)
     if not exe.endswith(".exe") and (ff / "firefox-bin").exists():  # Linux launcher starts <name>-bin
         (ff / "firefox-bin").rename(ff / "klin-bin")
+    if new.endswith(".exe") and os.name == "nt":
+        set_exe_identity(ff / new)
+    elif new.endswith(".exe"):
+        print("NOTE: icon and version info of the .exe are set only when run on Windows.")
     print("Branded: %s -> %s, strings and application.ini updated." % (exe, new))
 
 if __name__ == "__main__":

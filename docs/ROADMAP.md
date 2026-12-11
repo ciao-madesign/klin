@@ -10,7 +10,7 @@ Done: Firefox customisation study, uBlock Origin and WebExtensions tests, storag
 Open leftovers, not blocking: traffic/energy baseline against stock Firefox (tools ready, measurement not done); per-site CPU/RAM privileged API; Tor client choice (C tor vs Arti).
 
 ## Phase 1 – Standard browser (current)
-**1. Native identity (ADR 0011, accepted 11 Dec 2026; `proposals/native-identity.md`) – Next, first.** Order: scanner baseline on stock Firefox, level A (name, icons, installer, process, title bar, Mozilla links off), level B (strings, `about:` and error pages, crash/update screens), then level C (own interface, with the UI below). Stage 1 (theme, new tab, no onboarding) is done; `theme` and `newtab` still need signing.
+**1. Native identity (ADR 0011, accepted 11 Dec 2026; `proposals/native-identity.md`) – Next, first.** Order: scanner baseline on stock Firefox, level A (name, icons, installer, process, title bar, Mozilla links off), level B (strings, `about:` and error pages, crash/update screens), then level C (own interface, with the UI below). **Progress 11 Dec 2026:** level A scripts and level B (en-US text) done and tested on Linux; next is the first Windows package (rcedit, rename, launch), then level C. Stage 1 (theme, new tab, no onboarding) is done; `theme` and `newtab` still need signing.
 
 **2. First installable package – Next.** Build scripts (`build/`) that fetch Firefox, apply `config/`, `branding/`, `extensions/` and produce a Windows test package; owner reviews it on a real machine. Not done: no full package exists (STATUS, section 4).
 

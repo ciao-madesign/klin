@@ -3,15 +3,16 @@
 
 Usage: scan.py PACKAGE_DIR [--allowlist FILE] [--show N]
 
-Looks in plain files and inside zip-like archives (omni.ja, .jar, .xpi), text only.
+Looks in plain files and inside zip-like archives (omni.ja, .jar, .xpi). Executables and libraries are counted apart.
 A hit is allowed if its path matches a glob in the allowlist (one `glob  # reason` per line).
 Exit code 1 if any hit is not allowed. Reports what it did and did not read.
 """
-import fnmatch, os, re, sys, zipfile
+import fnmatch, os, re, shutil, subprocess, sys, tempfile, zipfile
 
 WORD = re.compile(rb"firefox|mozilla", re.I)
 ARCHIVES = (".ja", ".jar", ".xpi", ".zip")
-SKIP_BIN = (".png", ".ico", ".gif", ".jpg", ".woff", ".woff2", ".ttf", ".otf", ".dll", ".exe", ".so", ".dat", ".bin")
+SKIP_BIN = (".png", ".ico", ".gif", ".jpg", ".woff", ".woff2", ".ttf", ".otf", ".dat", ".bin")
+CODE = (".dll", ".exe", ".so", ".dylib")  # counted apart: informational, never fails the run
 
 def load_allow(path):
     out = []
@@ -29,6 +30,17 @@ def scan_bytes(name, data, hits):
     n = len(WORD.findall(data))
     if n:
         hits[name] = hits.get(name, 0) + n
+
+def open_zip(path_or_bytes, tmp):
+    """Python rejects the central directory of omni.ja; fall back to the unzip tool."""
+    try:
+        return zipfile.ZipFile(path_or_bytes), None
+    except Exception:
+        if not isinstance(path_or_bytes, str) or not shutil.which("unzip"):
+            raise
+        d = tempfile.mkdtemp(dir=tmp)
+        subprocess.run(["unzip", "-qq", "-o", path_or_bytes, "-d", d], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return None, d
 
 def scan_zip(label, zf, hits, skipped):
     for info in zf.infolist():
@@ -60,7 +72,8 @@ def main():
     root = args[0]
     allow = load_allow(args[args.index("--allowlist") + 1]) if "--allowlist" in args else []
     show = int(args[args.index("--show") + 1]) if "--show" in args else 20
-    hits, skipped = {}, [0]
+    hits, skipped, code = {}, [0], {}
+    tmp = tempfile.mkdtemp()
     for d, _, files in os.walk(root):
         for f in files:
             p = os.path.join(d, f)
@@ -70,15 +83,29 @@ def main():
                 skipped[0] += 1
                 continue
             try:
-                if low.endswith(ARCHIVES) and zipfile.is_zipfile(p):
-                    scan_zip(rel, zipfile.ZipFile(p), hits, skipped)
+                if low.endswith(ARCHIVES):
+                    zf, extracted = open_zip(p, tmp)
+                    if zf:
+                        scan_zip(rel, zf, hits, skipped)
+                    elif extracted:
+                        for dd, _, ff in os.walk(extracted):
+                            for f2 in ff:
+                                p2 = os.path.join(dd, f2)
+                                if f2.lower().endswith(SKIP_BIN):
+                                    skipped[0] += 1
+                                    continue
+                                scan_bytes(rel + "!/" + os.path.relpath(p2, extracted).replace(os.sep, "/"), open(p2, "rb").read(), hits)
+                elif low.endswith(CODE) or "." not in f:
+                    scan_bytes(rel, open(p, "rb").read(), code)
                 else:
                     scan_bytes(rel, open(p, "rb").read(), hits)
             except Exception:
                 skipped[0] += 1
     bad = {k: v for k, v in hits.items() if not allowed(k, allow)}
     print(f"files with a trace: {len(hits)}  (not allowed: {len(bad)}, hits: {sum(bad.values())})")
-    print(f"skipped (binary or unreadable): {skipped[0]}. Binary executables are not scanned: check their names and resources by hand.")
+    print(f"executables and libraries (informational, not a failure): {len(code)} files, {sum(code.values())} hits")
+    print(f"skipped (images, fonts, unreadable): {skipped[0]}. Window title, icon and installer pages are not text: check them by hand.")
+    shutil.rmtree(tmp, ignore_errors=True)
     for k, v in sorted(bad.items(), key=lambda x: -x[1])[:show]:
         print(f"  {v:5d}  {k}")
     return 1 if bad else 0

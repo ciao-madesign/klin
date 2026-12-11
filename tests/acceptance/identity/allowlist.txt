@@ -17,5 +17,5 @@ LICENSE*  # licence texts
 */perftools.ftl  # developer tools: address of the profiler
 */preferences/connection.ftl  # example proxy list
 */pipnss.properties  # certificate store maker id
-*/aboutAddons.ftl  # TODO: the add-ons search box names addons.mozilla.org: decide with the extension policy
+*/aboutAddons.ftl  # the add-ons search box names addons.mozilla.org: Klin uses that catalog (owner decision 11 Dec 2026, listed in the connections page)
 */preferences/preferences.ftl  # sync-mobile-promo: Sync is off

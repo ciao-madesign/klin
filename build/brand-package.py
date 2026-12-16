@@ -34,10 +34,35 @@ IMAGES.update({B + "about-logo.png": "branding/icons/about-logo.png", B + "about
                B + "document.ico": "branding/icons/klin.ico", B + "about-logo.svg": "branding/klin-logo.svg",
                B + "about-wordmark.svg": "branding/klin-logo.svg", B + "firefox-wordmark.svg": "branding/klin-logo.svg"})
 
+def extract(omni, dest):
+    """Unpack omni.ja. Python's zipfile rejects its prefix and Windows has no unzip, so read the zip by hand."""
+    import struct, zlib
+    data = pathlib.Path(omni).read_bytes()
+    eocd = data.rfind(b"PK\x05\x06")
+    if eocd < 0:
+        sys.exit("%s is not a zip file" % omni)
+    n, cd_size, cd_off = struct.unpack("<10xHII", data[eocd:eocd + 20])
+    base = 0  # omni.ja keeps its central directory at the front and uses absolute offsets
+    pos = base + cd_off
+    for _ in range(n):
+        (sig, _v, _w, _flags, method, _t, _d, _crc, csize, usize, nlen, xlen, clen, _disk, _ia, _ea, loff) = \
+            struct.unpack("<IHHHHHHIIIHHHHHII", data[pos:pos + 46])
+        name = data[pos + 46:pos + 46 + nlen].decode("utf-8")
+        pos += 46 + nlen + xlen + clen
+        if name.endswith("/"):
+            continue
+        lo = base + loff
+        lnlen, lxlen = struct.unpack("<HH", data[lo + 26:lo + 30])
+        raw = data[lo + 30 + lnlen + lxlen:lo + 30 + lnlen + lxlen + csize]
+        body = raw if method == 0 else zlib.decompress(raw, -15)
+        target = pathlib.Path(dest) / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+
 def repack(omni, main=True):
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="klin-omni-"))
     # omni.ja has a prefix that Python's zipfile rejects; unzip copes with it
-    subprocess.run(["unzip", "-qq", "-o", str(omni), "-d", str(tmp)], stderr=subprocess.DEVNULL)
+    extract(omni, tmp)
     for name, text in (FILES.items() if main else ()):
         f = tmp / name
         if not f.exists():

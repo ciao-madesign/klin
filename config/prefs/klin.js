@@ -85,6 +85,7 @@ pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
 // No Firefox prompts: no "pin to taskbar", no "make default", no first-start splash, no promotions (owner, 16 Dec 2026).
 pref("browser.bypassAutoTriggerActions", true);                       // turns off the pin-to-taskbar / set-default prompts
 pref("browser.shell.checkDefaultBrowser", false);
+pref("browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar", false); // start page search box searches in place, no jump to the address bar (until the Klin start page is signed)
 pref("browser.aboutwelcome.experimentsGate.enabled", false);          // first-start splash
 pref("browser.preonboarding.splashShown", true);
 pref("browser.newtabpage.activity-stream.asrouter.providers.onboarding", "{\"id\":\"onboarding\",\"type\":\"local\",\"localProvider\":\"OnboardingMessageProvider\",\"enabled\":false,\"exclude\":[]}");

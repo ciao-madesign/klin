@@ -40,8 +40,9 @@ with Firefox(d, exe=exe) as ff:
     r3 = ff.chrome_script("""const done = arguments[arguments.length - 1];
       const w = Services.wm.getMostRecentWindow("navigator:browser");
       done({dark: w.matchMedia("(prefers-color-scheme: dark)").matches, bypass: Services.prefs.getBoolPref("browser.bypassAutoTriggerActions"),
+            locked: Services.prefs.prefIsLocked("browser.theme.toolbar-theme") && Services.prefs.prefIsLocked("layout.css.prefers-color-scheme.content-override"),
             onb: Services.prefs.getStringPref("browser.newtabpage.activity-stream.asrouter.providers.onboarding")});""")
-    check("dark by default", r3["dark"], r3)
+    check("dark, locked (no choice)", r3["dark"] and r3["locked"], r3)
     check("no taskbar / default-browser prompts, no onboarding messages", r3["bypass"] and '"enabled":false' in r3["onb"], r3)
     print("info: appinfo.name=%r vendor=%r (compiled in, level A leaves them; see README)" % (r["name"], r["vendor"]))
 sys.exit(1 if fails else 0)

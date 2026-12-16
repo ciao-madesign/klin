@@ -11,7 +11,7 @@ build/signed/<id>-<version>.xpi exists), otherwise runs `web-ext sign --channel=
 signed file there. build/signed/ is not committed: publish the files as assets of a GitHub release of klin
 and pin them in build/third-party.json like Greenweb (ADR 0010). Contacts addons.mozilla.org: signing time only.
 """
-import json, os, pathlib, shutil, subprocess, sys, tempfile
+import json, os, pathlib, re, shutil, subprocess, sys, tempfile, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "build/signed"
@@ -46,8 +46,23 @@ def main(argv):
             # so an error message can't print them
             env = dict(os.environ, WEB_EXT_API_KEY=os.environ["AMO_JWT_ISSUER"],
                        WEB_EXT_API_SECRET=os.environ["AMO_JWT_SECRET"])
-            r = subprocess.run([NPX, "--yes", "web-ext", "sign", "--channel=unlisted", "--source-dir", str(d),
-                                "--artifacts-dir", tmp], env=env)
+            while True:
+                p = subprocess.Popen([NPX, "--yes", "web-ext", "sign", "--channel=unlisted", "--source-dir", str(d),
+                                      "--artifacts-dir", tmp], env=env, stdout=subprocess.PIPE,
+                                     stderr=subprocess.STDOUT, text=True)
+                out = []
+                for line in p.stdout:
+                    print(line, end="", flush=True)
+                    out.append(line)
+                p.wait()
+                m = re.search(r"throttled\. Expected available in (\d+) seconds", "".join(out))
+                if p.returncode and m:  # Mozilla limits the rate: wait as told, then try again
+                    wait = int(m.group(1)) + 30
+                    print("Mozilla asks to wait: trying again in %d minutes (leave this window open)" % (wait // 60 + 1), flush=True)
+                    time.sleep(wait)
+                    continue
+                break
+            r = p
             if r.returncode:
                 sys.exit("signing %s failed (see the message above)" % d.name)
             made = list(pathlib.Path(tmp).glob("*.xpi"))

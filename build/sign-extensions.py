@@ -55,7 +55,7 @@ def main(argv):
                     print(line, end="", flush=True)
                     out.append(line)
                 p.wait()
-                m = re.search(r"throttled\. Expected available in (\d+) seconds", "".join(out))
+                m = re.search(r"throttled\. Expected available in (\d+) seconds?", "".join(out))
                 if p.returncode and m:  # Mozilla limits the rate: wait as told, then try again
                     wait = int(m.group(1)) + 30
                     print("Mozilla asks to wait: trying again in %d minutes (leave this window open)" % (wait // 60 + 1), flush=True)

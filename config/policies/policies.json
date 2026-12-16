@@ -125,7 +125,7 @@
         "Status": "locked"
       },
       "extensions.activeThemeID": {
-        "Value": "firefox-compact-dark@mozilla.org",
+        "Value": "theme@klin",
         "Status": "locked"
       }
     }

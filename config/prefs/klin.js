@@ -80,7 +80,7 @@ pref("browser.startup.homepage_override.mstone", "ignore");
 pref("browser.theme.toolbar-theme", 0);                               // 0 = dark
 pref("browser.theme.content-theme", 0);
 pref("layout.css.prefers-color-scheme.content-override", 0);          // web pages and Klin pages: dark
-pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
+pref("extensions.activeThemeID", "theme@klin");
 
 // No Firefox prompts: no "pin to taskbar", no "make default", no first-start splash, no promotions (owner, 16 Dec 2026).
 pref("browser.bypassAutoTriggerActions", true);                       // turns off the pin-to-taskbar / set-default prompts

@@ -114,5 +114,32 @@
     "license": "MIT",
     "bundle": true,
     "note": "Klin's own extension, Mozilla-signed (unlisted, ADR 0010), unmodified; asset of the extensions-0.1 release of the klin repository. Fetched at build time only."
+  },
+  "klin-help": {
+    "version": "0.1.0",
+    "id": "help@klin",
+    "source": "https://github.com/ciao-madesign/klin/releases/download/extensions-0.2/help%40klin-0.1.0.xpi",
+    "sha256": "9d9a78792353052d8581274d6befb8e0ebf69e22a2a77c55c6171369367fff76",
+    "license": "MIT",
+    "bundle": true,
+    "note": "Klin's own extension, Mozilla-signed (unlisted, ADR 0010), unmodified; asset of the extensions-0.2 release of the klin repository. Fetched at build time only."
+  },
+  "klin-newtab": {
+    "version": "0.1.1",
+    "id": "newtab@klin",
+    "source": "https://github.com/ciao-madesign/klin/releases/download/extensions-0.2/newtab%40klin-0.1.1.xpi",
+    "sha256": "588aeea19ec92174743cc087612f795aae3f33c5b2f270539202b255c2a09c89",
+    "license": "MIT",
+    "bundle": true,
+    "note": "Klin's own extension, Mozilla-signed (unlisted, ADR 0010), unmodified; asset of the extensions-0.2 release of the klin repository. Fetched at build time only."
+  },
+  "klin-theme": {
+    "version": "0.1.0",
+    "id": "theme@klin",
+    "source": "https://github.com/ciao-madesign/klin/releases/download/extensions-0.2/theme%40klin-0.1.0.xpi",
+    "sha256": "a0477684bde7dfa7206b1bda1de26492c2e3273c71e56775ff21f16cb2491046",
+    "license": "MIT",
+    "bundle": true,
+    "note": "Klin's own extension, Mozilla-signed (unlisted, ADR 0010), unmodified; asset of the extensions-0.2 release of the klin repository. Fetched at build time only."
   }
 }

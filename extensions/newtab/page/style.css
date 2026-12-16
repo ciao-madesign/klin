@@ -20,3 +20,7 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .chips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .chip { font: 500 .8rem var(--font-mono); color: var(--muted); text-decoration: none; border: 1px solid var(--line-strong); padding: 4px 10px; border-radius: var(--radius); }
 .chip:hover { color: var(--text); border-color: var(--accent); }
+.engines { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: -10px; }
+.eng { font: 500 .85rem var(--font-mono); color: var(--muted); background: transparent; border: 1px solid var(--line-strong); padding: 4px 12px; border-radius: var(--radius); cursor: pointer; }
+.eng:hover { color: var(--text); }
+.eng[aria-pressed="true"] { color: var(--accent-text); border-color: var(--accent); }

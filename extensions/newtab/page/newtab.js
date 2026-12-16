@@ -21,3 +21,23 @@ for (const link of document.querySelectorAll("[data-open]")) {
     browser.runtime.sendMessage(link.dataset.open, { type: "show" }).catch(() => {});
   });
 }
+
+// One click on an engine name to change it, right on the start page. The choice is kept on this device (same storage as choose.html).
+(async () => {
+  const box = document.getElementById("engines");
+  const have = new Set((await browser.search.get()).map((e) => e.name));
+  const list = (window.KLIN_ENGINES || []).map((e) => e.name).filter((n) => have.has(n));
+  const { engine } = await browser.storage.local.get("engine");
+  let current = list.includes(engine) ? engine : (await browser.search.get()).find((e) => e.isDefault)?.name;
+  const draw = () => {
+    box.textContent = "";
+    for (const name of list) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "eng"; b.textContent = name;
+      b.setAttribute("aria-pressed", String(name === current));
+      b.addEventListener("click", async () => { current = name; await browser.storage.local.set({ engine: name }); draw(); document.getElementById("q").focus(); });
+      box.append(b);
+    }
+  };
+  draw();
+})();

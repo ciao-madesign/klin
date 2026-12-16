@@ -76,6 +76,22 @@ pref("browser.tabs.groups.smart.enabled", false);
 pref("browser.aboutwelcome.enabled", false);
 pref("browser.startup.homepage_override.mstone", "ignore");
 
+// Dark by default, whatever Windows uses (owner, 16 Dec 2026). Works without the signed theme; the theme adds Klin's colours.
+pref("browser.theme.toolbar-theme", 0);                               // 0 = dark
+pref("browser.theme.content-theme", 0);
+pref("layout.css.prefers-color-scheme.content-override", 0);          // web pages and Klin pages: dark
+pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
+
+// No Firefox prompts: no "pin to taskbar", no "make default", no first-start splash, no promotions (owner, 16 Dec 2026).
+pref("browser.bypassAutoTriggerActions", true);                       // turns off the pin-to-taskbar / set-default prompts
+pref("browser.shell.checkDefaultBrowser", false);
+pref("browser.aboutwelcome.experimentsGate.enabled", false);          // first-start splash
+pref("browser.preonboarding.splashShown", true);
+pref("browser.newtabpage.activity-stream.asrouter.providers.onboarding", "{\"id\":\"onboarding\",\"type\":\"local\",\"localProvider\":\"OnboardingMessageProvider\",\"enabled\":false,\"exclude\":[]}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.cfr", "{\"id\":\"cfr\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"cfr\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.message-groups", "{\"id\":\"message-groups\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"message-groups\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments", "{\"id\":\"messaging-experiments\",\"enabled\":false,\"type\":\"remote-experiments\",\"updateCycleInMs\":3600000}");
+
 // --- Native identity, level A (ADR 0011): Mozilla pages, promotions and report services off. Names checked in Firefox 160.0 defaults. ---
 pref("browser.preferences.moreFromMozilla", false);                   // "More from Mozilla" section in settings
 pref("browser.contentblocking.report.lockwise.enabled", false);       // protection report: password-manager card

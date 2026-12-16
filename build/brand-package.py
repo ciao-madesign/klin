@@ -32,7 +32,13 @@ IMAGES = {B + "icon%d.png" % n: "branding/icons/icon%d.png" % n for n in (16, 32
 IMAGES.update({B + "about-logo.png": "branding/icons/about-logo.png", B + "about-logo@2x.png": "branding/icons/about-logo@2x.png",
                B + "about-logo-private.png": "branding/icons/about-logo.png", B + "about-logo-private@2x.png": "branding/icons/about-logo@2x.png",
                B + "document.ico": "branding/icons/klin.ico", B + "about-logo.svg": "branding/klin-logo.svg",
-               B + "about-wordmark.svg": "branding/klin-logo.svg", B + "firefox-wordmark.svg": "branding/klin-logo.svg"})
+               B + "about-wordmark.svg": "branding/klin-wordmark.svg", B + "firefox-wordmark.svg": "branding/klin-wordmark.svg"})
+# other places that draw the Firefox logo (start page, first-start splash, sidebar, window icon in about pages)
+for _name in ("chrome/browser/content/activity-stream/data/content/assets/splash-logo.svg",
+              "chrome/browser/builtin-addons/newtab/data/data/content/assets/firefox.svg",
+              "chrome/browser/skin/classic/browser/window-firefox.svg", "chrome/browser/skin/classic/browser/sidebar/firefox.svg",
+              "chrome/browser/content/browser/logos/share-firefox.svg"):
+    IMAGES["" + _name] = "branding/klin-logo.svg"
 
 def extract(omni, dest):
     """Unpack omni.ja. Python's zipfile rejects its prefix and Windows has no unzip, so read the zip by hand."""

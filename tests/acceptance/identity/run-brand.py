@@ -37,5 +37,11 @@ with Firefox(d, exe=exe) as ff:
       })();""")
     check("a new profile has no default bookmarks", r2["bookmarks"] == [], r2["bookmarks"])
     check("about:mozilla is an empty page", "Book of" not in r2["page"] and "<body></body>" in r2["page"], r2["page"][:80])
+    r3 = ff.chrome_script("""const done = arguments[arguments.length - 1];
+      const w = Services.wm.getMostRecentWindow("navigator:browser");
+      done({dark: w.matchMedia("(prefers-color-scheme: dark)").matches, bypass: Services.prefs.getBoolPref("browser.bypassAutoTriggerActions"),
+            onb: Services.prefs.getStringPref("browser.newtabpage.activity-stream.asrouter.providers.onboarding")});""")
+    check("dark by default", r3["dark"], r3)
+    check("no taskbar / default-browser prompts, no onboarding messages", r3["bypass"] and '"enabled":false' in r3["onb"], r3)
     print("info: appinfo.name=%r vendor=%r (compiled in, level A leaves them; see README)" % (r["name"], r["vendor"]))
 sys.exit(1 if fails else 0)

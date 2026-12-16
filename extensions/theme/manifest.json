@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Klin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Klin's look for the browser: dark, one lime accent (docs/STYLE.md).",
   "browser_specific_settings": { "gecko": { "id": "theme@klin", "strict_min_version": "128.0" } },
   "icons": { "48": "icon.svg", "96": "icon.svg" },

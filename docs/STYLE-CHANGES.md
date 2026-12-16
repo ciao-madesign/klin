@@ -8,7 +8,7 @@ Status 13 Nov 2026: **applied** by the style session at the owner's request. All
 - **Welcome page and Greenweb page:** logo, tagline, values line with ecology, one highlighted phrase ("Klin non ti rende anonimo"), serif for long reading, "Draft wording" line removed.
 - **Photo dialog** (`photo-privacy/content.js`): new wording and buttons, cut corner, one highlighted sentence. It uses system fonts, because a content script cannot load the extension's fonts into a site's page without exposing them to the site.
 - **Lookalike warning, private window, collection log popup, self-test, connections:** new tokens, fonts, cut corners, badges with a word and a shape (never colour alone), new wording in both languages. The difference between two names is marked in the warning colour, not with the highlighter.
-- **Icons and badge:** logo in `branding/` (SVG masters); toolbar icons redrawn with square caps and the theme's own colour (`context-fill`); the collection-log badge uses lime (calm) and amber (worry) with black text.
+- **Icons and badge:** logo in `branding/` (SVG masters); toolbar icons redrawn with square caps and the Klin light colour `#f1f1ec` (`context-fill` shows black in the add-ons list); the collection-log badge uses lime (calm) and amber (worry) with black text.
 - **Tests:** `tests/acceptance/style/run.py` checks that the shared copies are in sync, both languages have the same messages, placeholders and markup, the English text in each page equals its English message, no page loads anything from the internet, no colour from the old drafts is left, and every colour pair reaches 4.5:1.
 
 ## What remains (for an engineering session or the owner)

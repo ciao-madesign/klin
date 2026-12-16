@@ -12,7 +12,8 @@
   },
   "permissions": [
     "search",
-    "storage"
+    "storage",
+    "tabs"
   ],
   "icons": {
     "48": "icon.svg",

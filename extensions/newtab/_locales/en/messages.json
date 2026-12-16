@@ -97,5 +97,11 @@
   },
   "c_summary": {
     "message": "Your choices: search engine {1}; DNS service {2}. You can change them later."
+  },
+  "n_engines": {
+    "message": "Search with"
+  },
+  "n_tagline": {
+    "message": "Free. Independent. Yours."
   }
 }

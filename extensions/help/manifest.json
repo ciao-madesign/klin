@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "version": "0.1.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "help@klin",
+      "strict_min_version": "128.0"
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  }
+}

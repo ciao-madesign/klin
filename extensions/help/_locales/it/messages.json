@@ -1,0 +1,59 @@
+{
+  "name": {
+    "message": "Aiuto di Klin"
+  },
+  "description": {
+    "message": "Le pagine di aiuto che arrivano con il browser. Non caricano nulla da internet."
+  },
+  "h_title": {
+    "message": "Aiuto di Klin"
+  },
+  "h_h": {
+    "message": "Aiuto"
+  },
+  "h_lead": {
+    "message": "Tutto qui è parte del browser e funziona senza connessione. Scegli un argomento."
+  },
+  "h_foot": {
+    "message": "Questa pagina fa parte del browser. Non carica nulla da internet."
+  },
+  "t_tracking_h": {
+    "message": "Tracciamento e pubblicità"
+  },
+  "t_tracking_p": {
+    "message": "Klin blocca pubblicità e tracker noti. Un tracker è uno script che ti segue da un sito all'altro. Klin tiene separati i cookie di ogni sito e disturba il fingerprinting: riconoscerti dalle caratteristiche del tuo dispositivo. Diventi **più difficile da seguire**. Klin non ti rende anonimo: i siti vedono ancora il tuo indirizzo IP e il tuo provider vede quali siti contatti."
+  },
+  "t_cookies_h": {
+    "message": "Cookie"
+  },
+  "t_cookies_p": {
+    "message": "Un cookie è un piccolo appunto che un sito conserva nel tuo browser. In Klin ogni sito ha i suoi cookie. Gli altri siti non possono leggerli, quindi i cookie non ti seguono da un sito all'altro. Un sito ti chiede di accedere ogni volta? Controlla di non aver scelto di cancellare i dati alla chiusura."
+  },
+  "t_levels_h": {
+    "message": "Livelli di protezione"
+  },
+  "t_levels_p": {
+    "message": "Klin parte da **Standard**, così i siti funzionano. **Avanzato** nasconde anche il tuo fuso orario e alcuni siti possono smettere di funzionare. Cambia livello con il pulsante **Livello di privacy** nella barra degli strumenti. Dice anche cosa ogni livello non nasconde."
+  },
+  "t_connections_h": {
+    "message": "A cosa si connette il browser"
+  },
+  "t_connections_p": {
+    "message": "Klin elenca ogni connessione che il browser fa da solo, e perché. Apri il pulsante **Connessioni di Klin** nella barra degli strumenti. Una connessione fuori dall'elenco è un difetto. Segnalala."
+  },
+  "t_passwords_h": {
+    "message": "Password e dati"
+  },
+  "t_passwords_p": {
+    "message": "Klin non ha account né cloud. Password, cronologia e segnalibri restano nella cartella del profilo, su questo computer. Non viene inviato nulla a Klin né ad altri, e non si sincronizza nulla. Cancella la cartella e hai cancellato tutto. Nessuno può ridartela: fai una copia tua."
+  },
+  "t_broken_h": {
+    "message": "Un sito non funziona"
+  },
+  "t_broken_p": {
+    "message": "Ricarica la pagina. Se avevi scelto Avanzato, torna a **Standard**. Ancora sbagliata? Il blocco potrebbe nascondere una parte che serve. Usa il pulsante del blocco nella barra degli strumenti per spegnerlo solo per quel sito."
+  },
+  "h_all": {
+    "message": "Tutti gli argomenti"
+  }
+}

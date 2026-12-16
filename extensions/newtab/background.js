@@ -23,3 +23,11 @@ browser.runtime.onInstalled.addListener(async ({ reason }) => {
 });
 
 browser.action.onClicked.addListener(show);
+
+// Firefox opens the first tab at start before this extension has taken over the new-tab address, so that tab shows the
+// stock page (a reload does not help: it stays stock). Send such tabs to our page once now: an empty new tab loses nothing.
+(async () => {
+  for (const t of await browser.tabs.query({})) {
+    if (t.url === "about:newtab") browser.tabs.update(t.id, { url: browser.runtime.getURL("page/index.html") });
+  }
+})();

@@ -101,6 +101,30 @@
       }
     },
     {
+      "id": "addon-search",
+      "name": "Add-on search",
+      "hosts": [
+        "services.addons.mozilla.org",
+        "addons.mozilla.org"
+      ],
+      "operator": "Mozilla",
+      "when": "browsing",
+      "stock": true,
+      "klin": "on",
+      "evidence": "audit",
+      "purpose": "Only when you search for or open an extension in the add-ons page: asks the Mozilla add-ons catalog for the results.",
+      "sees": "Your IP address and what you search for.",
+      "decision": "Keep. Klin uses the Mozilla add-ons catalog (owner decision, 11 Dec 2026). No recommendations are fetched on their own.",
+      "ifOff": "The search box in the add-ons page finds nothing.",
+      "control": {
+        "type": "pref",
+        "items": [
+          "extensions.getAddons.search.url"
+        ],
+        "note": "Set it to an empty string."
+      }
+    },
+    {
       "id": "amo-install",
       "name": "uBlock Origin download",
       "hosts": [

@@ -1,0 +1,11 @@
+/* Help pages: layout only. Colours, fonts and cards come from ../shared/klin.css. */
+main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
+.hero { margin-bottom: 32px; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 12px; }
+.lead { font-size: 1.1rem; margin: 0 0 20px; }
+nav ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; font-family: var(--font-text); }
+.topic { margin-top: 36px; }
+.topic h2 { margin: 0 0 10px; }
+.topic p { margin: 0 0 12px; max-width: 62ch; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+[hidden] { display: none !important; }

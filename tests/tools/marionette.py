@@ -10,7 +10,7 @@ import json, os, shutil, socket, subprocess, tempfile, time
 
 
 class Firefox:
-    def __init__(self, firefox_dir, prefs=None, port=2828, headless=True):
+    def __init__(self, firefox_dir, prefs=None, port=2828, headless=True, exe="firefox"):
         self.profile = tempfile.mkdtemp(prefix="klin-test-")
         all_prefs = {"marionette.port": port, "datareporting.policy.dataSubmissionEnabled": False}
         all_prefs.update(prefs or {})
@@ -19,7 +19,7 @@ class Firefox:
                 f.write("user_pref(%s, %s);\n" % (json.dumps(name), json.dumps(value)))
         env = {k: v for k, v in os.environ.items() if k.lower() not in ("http_proxy", "https_proxy", "all_proxy")}
         env["MOZ_REMOTE_ALLOW_SYSTEM_ACCESS"] = "1"  # needed to look up extension URLs
-        args = [os.path.join(firefox_dir, "firefox"), "--marionette", "--no-remote", "--profile", self.profile]
+        args = [os.path.join(firefox_dir, exe), "--marionette", "--no-remote", "--profile", self.profile]
         if headless:
             args.append("--headless")
         self.proc = subprocess.Popen(args, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

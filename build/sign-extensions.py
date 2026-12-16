@@ -42,9 +42,14 @@ def main(argv):
     OUT.mkdir(parents=True, exist_ok=True)
     for d, target in todo:
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run([NPX, "--yes", "web-ext", "sign", "--channel=unlisted", "--source-dir", str(d),
-                            "--artifacts-dir", tmp, "--api-key", os.environ["AMO_JWT_ISSUER"],
-                            "--api-secret", os.environ["AMO_JWT_SECRET"]], check=True)
+            # keys go through the environment (web-ext reads WEB_EXT_API_*), never on the command line,
+            # so an error message can't print them
+            env = dict(os.environ, WEB_EXT_API_KEY=os.environ["AMO_JWT_ISSUER"],
+                       WEB_EXT_API_SECRET=os.environ["AMO_JWT_SECRET"])
+            r = subprocess.run([NPX, "--yes", "web-ext", "sign", "--channel=unlisted", "--source-dir", str(d),
+                                "--artifacts-dir", tmp], env=env)
+            if r.returncode:
+                sys.exit("signing %s failed (see the message above)" % d.name)
             made = list(pathlib.Path(tmp).glob("*.xpi"))
             if len(made) != 1:
                 sys.exit("expected one signed file for %s, found %d" % (d.name, len(made)))

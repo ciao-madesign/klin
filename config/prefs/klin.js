@@ -75,3 +75,42 @@ pref("browser.tabs.groups.smart.enabled", false);
 // Klin has its own first start (extensions/welcome): no "Welcome to Firefox" screen, which also talks about data sent to Mozilla.
 pref("browser.aboutwelcome.enabled", false);
 pref("browser.startup.homepage_override.mstone", "ignore");
+
+// Dark by default, whatever Windows uses (owner, 16 Dec 2026). Works without the signed theme; the theme adds Klin's colours.
+pref("browser.theme.toolbar-theme", 0);                               // 0 = dark
+pref("browser.theme.content-theme", 0);
+pref("layout.css.prefers-color-scheme.content-override", 0);          // web pages and Klin pages: dark
+pref("extensions.activeThemeID", "theme@klin");
+
+// No Firefox prompts: no "pin to taskbar", no "make default", no first-start splash, no promotions (owner, 16 Dec 2026).
+pref("browser.bypassAutoTriggerActions", true);                       // turns off the pin-to-taskbar / set-default prompts
+pref("browser.shell.checkDefaultBrowser", false);
+pref("browser.newtabpage.activity-stream.improvesearch.handoffToAwesomebar", false); // start page search box searches in place, no jump to the address bar (until the Klin start page is signed)
+pref("browser.aboutwelcome.experimentsGate.enabled", false);          // first-start splash
+pref("browser.preonboarding.splashShown", true);
+pref("browser.newtabpage.activity-stream.asrouter.providers.onboarding", "{\"id\":\"onboarding\",\"type\":\"local\",\"localProvider\":\"OnboardingMessageProvider\",\"enabled\":false,\"exclude\":[]}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.cfr", "{\"id\":\"cfr\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"cfr\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.message-groups", "{\"id\":\"message-groups\",\"enabled\":false,\"type\":\"remote-settings\",\"collection\":\"message-groups\",\"updateCycleInMs\":3600000}");
+pref("browser.newtabpage.activity-stream.asrouter.providers.messaging-experiments", "{\"id\":\"messaging-experiments\",\"enabled\":false,\"type\":\"remote-experiments\",\"updateCycleInMs\":3600000}");
+
+// --- Native identity, level A (ADR 0011): Mozilla pages, promotions and report services off. Names checked in Firefox 160.0 defaults. ---
+pref("browser.preferences.moreFromMozilla", false);                   // "More from Mozilla" section in settings
+pref("browser.contentblocking.report.lockwise.enabled", false);       // protection report: password-manager card
+pref("browser.contentblocking.report.show_mobile_app", false);        // protection report: phone app promo
+pref("browser.contentblocking.report.hide_vpn_banner", true);         // protection report: VPN banner
+pref("browser.contentblocking.report.vpn.url", "");
+pref("browser.contentblocking.report.vpn-promo.url", "");
+pref("browser.crashReports.unsubmittedCheck.enabled", false);         // no "send crash report" prompt
+pref("breakpad.reportURL", "");                                       // crash-stats.mozilla.org
+pref("app.feedback.baseURL", "");                                     // ideas.mozilla.org
+pref("browser.uitour.enabled", false);                                // Mozilla web pages cannot drive the interface
+pref("browser.uitour.url", "");
+pref("browser.discovery.enabled", false);                             // personalised add-on suggestions
+pref("extensions.getAddons.cache.enabled", false);                    // add-on metadata fetched from Mozilla
+pref("browser.search.searchEnginesURL", "");                          // Mozilla's search-engine add-ons page
+pref("app.shield.optoutstudies.enabled", false);                      // studies (also off by policy)
+
+// Help inside the browser, no network (decision of 11 Dec 2026): Firefox's help links ("Learn more") open Klin's help extension.
+// The extension address needs a fixed id: it is pinned here and must be the same wherever help@klin is installed.
+pref("extensions.webextensions.uuids", "{\"help@klin\":\"b80713f6-f760-490f-b0c4-1e4be13ca4af\"}");
+pref("app.support.baseURL", "moz-extension://b80713f6-f760-490f-b0c4-1e4be13ca4af/page/index.html#");

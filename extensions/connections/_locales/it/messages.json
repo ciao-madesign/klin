@@ -188,6 +188,24 @@
   "e_addon_updates_name": {
     "message": "Dati e aggiornamenti delle estensioni"
   },
+  "e_addon_search_purpose": {
+    "message": "Solo quando cerchi o apri un'estensione nella pagina dei componenti aggiuntivi: chiede i risultati al catalogo di Mozilla."
+  },
+  "e_addon_search_sees": {
+    "message": "Il tuo indirizzo IP e cosa cerchi."
+  },
+  "e_addon_search_decision": {
+    "message": "Si mantiene. Klin usa il catalogo di Mozilla (decisione del proprietario, 11 dic 2026). Non scarica raccomandazioni da solo."
+  },
+  "e_addon_search_ifOff": {
+    "message": "La casella di ricerca dei componenti aggiuntivi non trova nulla."
+  },
+  "e_addon_search_note": {
+    "message": "Impostala a una stringa vuota."
+  },
+  "e_addon_search_name": {
+    "message": "Ricerca di componenti aggiuntivi"
+  },
   "e_amo_install_purpose": {
     "message": "Solo al primo avvio: scarica uBlock Origin, come richiede il criterio di Klin."
   },

@@ -14,11 +14,11 @@ Open leftovers, not blocking: traffic/energy baseline against stock Firefox (too
 
 **2. First installable package – Next.** Build scripts (`build/`) that fetch Firefox, apply `config/`, `branding/`, `extensions/` and produce a Windows test package; owner reviews it on a real machine. Not done: no full package exists (STATUS, section 4).
 
-**3. Own interface (level C) – Later in Phase 1.** Tabs and toolbar, vertical tabs and workspaces (P1, containers), Klin settings page (replaces `about:preferences`; needed by the theme switch and the privacy levels), dashboard (P28 check-up), Extension Manager, Security Manager. Each patch needs an ADR.
+**3. Own interface (level C) – Later in Phase 1.** Tabs and toolbar, vertical tabs and workspaces (P1, containers), Klin settings page (replaces `about:preferences`; needed by the privacy levels), dashboard (P28 check-up), Extension Manager, Security Manager. Each patch needs an ADR.
 
 **Done (first versions):** base config (P0, P2, P3 weaker form, P5, P16a, P21); connections page steps 1–2 (P8); self-test (P7); lookalike warning (P14); photo privacy (P6, P6+); honest private window (P22); collection log (P30); presentation page (P37); privacy levels Standard/Advanced (P29, ADR 0007, real-site breakage not verified); alias registry (P26) and mail gateway guide (P44); username check (P38); first-start search choice; Independent Services first release (P42, catalogue list empty: licences not confirmed).
 
-**Still to do in Phase 1:** connections page step 3 (live switches, needs privileged code and an ADR); expiring permissions (P23); DoH choice screen (P4, ADR 0005: built but hidden until the sentences are checked against primary sources and it is wired to DoH); password manager setup (P39); charter approval (P36, draft in `CHARTER.md`); style follow-ups (Italian read-through, theme switch, logo PNGs); ADR for Advanced level and for the privileged time-zone helper; EU suspended-media list (domain table unverified, not offered).
+**Still to do in Phase 1:** connections page step 3 (live switches, needs privileged code and an ADR); expiring permissions (P23); DoH choice screen (P4, ADR 0005: built but hidden until the sentences are checked against primary sources and it is wired to DoH); password manager setup (P39); charter approval (P36, draft in `CHARTER.md`); style follow-ups (Italian read-through, logo PNGs; the theme switch is dropped: dark is locked, owner 16 Dec 2026); ADR for Advanced level and for the privileged time-zone helper; EU suspended-media list (domain table unverified, not offered).
 
 ## Phase 2 – Low impact (Later)
 Traffic Engine, tab suspension, traffic monitor, carbon monitor (Greenweb is bundled; Klin's own monitor not built), saving mode, adaptive eco-mode (P9), media caps (P10, P11). Search Intelligence V1 ships in Phase 1–2.
@@ -46,4 +46,4 @@ Android (GeckoView), local sync, iOS evaluation.
 - Extensions: Klin uses the **Mozilla add-ons catalog** (`addons.mozilla.org`) for search and install. Listed in the connections page as "Add-on search" (user action only; no recommendations fetched by themselves).
 
 ## Decisions still waiting for the owner
-Review of the Italian text; charter approval (P36); theme switch design.
+Review of the Italian text; charter approval (P36). (Theme switch dropped: dark is locked.)

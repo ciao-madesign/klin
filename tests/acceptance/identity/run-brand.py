@@ -41,8 +41,10 @@ with Firefox(d, exe=exe) as ff:
       const w = Services.wm.getMostRecentWindow("navigator:browser");
       done({dark: w.matchMedia("(prefers-color-scheme: dark)").matches, bypass: Services.prefs.getBoolPref("browser.bypassAutoTriggerActions"),
             locked: Services.prefs.prefIsLocked("browser.theme.toolbar-theme") && Services.prefs.prefIsLocked("layout.css.prefers-color-scheme.content-override"),
-            onb: Services.prefs.getStringPref("browser.newtabpage.activity-stream.asrouter.providers.onboarding")});""")
+            onb: Services.prefs.getStringPref("browser.newtabpage.activity-stream.asrouter.providers.onboarding"),
+            upd: Services.policies.isAllowed("appUpdate")});""")
     check("dark, locked (no choice)", r3["dark"] and r3["locked"], r3)
     check("no taskbar / default-browser prompts, no onboarding messages", r3["bypass"] and '"enabled":false' in r3["onb"], r3)
+    check("no automatic update (it would fetch Mozilla's Firefox over the package)", r3["upd"] is False, r3)
     print("info: appinfo.name=%r vendor=%r (compiled in, level A leaves them; see README)" % (r["name"], r["vendor"]))
 sys.exit(1 if fails else 0)

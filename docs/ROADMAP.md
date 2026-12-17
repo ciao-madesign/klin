@@ -49,3 +49,5 @@ Android (GeckoView), local sync, iOS evaluation.
 Review of the Italian text; charter approval (P36). (Theme switch dropped: dark is locked.)
 
 - Next (paused 16 Dec 2026): finish signing the 6 remaining extensions (daily Mozilla limit), upload to `extensions-0.2`, pin all, rebuild the package (`Klin-test8`) and check on screen.
+
+- Done 17 Dec 2026: all extensions signed and pinned (`extensions-0.2`). Next: rebuild `Klin-test8` on Windows and check on screen (first tab, slogan, links, icons, theme, help, restart), then level C.

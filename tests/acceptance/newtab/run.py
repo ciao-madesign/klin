@@ -34,6 +34,12 @@ with Firefox(sys.argv[1]) as ff:
         const w = Services.wm.getMostRecentWindow("navigator:browser");
         done(w.gBrowser.tabs[0].linkedBrowser.currentURI.spec);""")
     check("the tab that was open before the extension loaded also shows Klin's start page", first.startswith("moz-extension://") and "/page/index.html" in first, first)
+    later = ff.async_script("""const done = arguments[arguments.length - 1];
+        const w = Services.wm.getMostRecentWindow("navigator:browser");
+        const b = w.gBrowser.tabs[0].linkedBrowser;
+        b.loadURI(Services.io.newURI("about:newtab"), { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+        setTimeout(() => done(b.currentURI.spec), 3000);""")
+    check("a tab that shows the stock page later (second start) is sent to Klin's start page", later.startswith("moz-extension://") and "/page/index.html" in later, later)
     check("a new tab opens Klin's start page", "/page/index.html" in info["url"] and info["url"].startswith("moz-extension://"), info["url"])
     check("no 'Welcome to Firefox' tab at start", not any("welcome" in u and "aboutwelcome" in u for u in info["tabs"]), info["tabs"])
     check("the theme paints the toolbar (#141414)", info["toolbar"] == "rgb(20, 20, 20)", info["toolbar"])

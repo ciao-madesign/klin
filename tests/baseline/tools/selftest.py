@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-test of measure.py on a local fake web (no internet). Usage: selftest.py FIREFOX_PATH"""
+"""Self-test of measure.py on a local fake web (no internet). Usage: selftest.py FIREFOX_PATH [KLIN_PACKAGE_PROGRAM]"""
 import subprocess, sys, threading, tempfile, os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -21,3 +21,7 @@ common = ["--firefox", sys.argv[1], "--sites", str(sites), "--runs", "1", "--war
 for v in ("stock", "klin"):
     subprocess.run([sys.executable, str(here / "measure.py"), "run", "--variant", v, "--out", str(tmp / f"{v}.json")] + common, check=True)
 subprocess.run([sys.executable, str(here / "measure.py"), "compare", str(tmp / "stock.json"), str(tmp / "klin.json")], check=True)
+if len(sys.argv) > 2:  # the real Klin package: same fake web, its own settings and bundled extensions
+    pkg = common[:]; pkg[1] = sys.argv[2]
+    subprocess.run([sys.executable, str(here / "measure.py"), "run", "--variant", "package", "--out", str(tmp / "package.json")] + pkg, check=True)
+    subprocess.run([sys.executable, str(here / "measure.py"), "compare", str(tmp / "stock.json"), str(tmp / "package.json")], check=True)

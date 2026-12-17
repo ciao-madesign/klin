@@ -14,6 +14,13 @@ python3 measure.py run --variant stock --label my-computer
 python3 measure.py run --variant klin --label my-computer
 python3 measure.py compare result-stock.json result-klin.json > comparison.md
 ```
+To measure **the real Klin** (a test package built with `build/make-test-package.py`, with its own settings, policies and extensions) instead of Firefox with the Klin settings:
+```bash
+python3 measure.py run --variant package --firefox PATH/TO/Klin/core/klin.exe --label my-computer
+python3 measure.py compare result-stock.json result-package.json > comparison.md
+```
+Klin fetches uBlock Origin from Mozilla at its first start, so the package variant waits 60 s before measuring and records which extensions were active; it warns if uBlock Origin was missing.
+
 On Windows use `python` instead of `python3`. Quick test (about 10 minutes): add `--runs 1 --idle 60` to the two `run` commands.
 
 If Firefox is not found automatically, add `--firefox "FULL PATH TO FIREFOX"`.
@@ -32,4 +39,4 @@ Send the two `.json` files (or just `comparison.md`) back to continue the analys
 - Pages that need a login, show a cookie banner or block automated browsers can look lighter than they are. Edit `sites.txt` to change the list.
 
 ## Self-test
-`python3 selftest.py /path/to/firefox` runs both variants against a local fake website (no internet needed except to fetch uBlock Origin).
+`python3 selftest.py /path/to/firefox [/path/to/Klin/klin]` runs the variants (and the package, if given) against a local fake website (no internet needed except to fetch uBlock Origin).

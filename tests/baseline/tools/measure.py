@@ -3,6 +3,7 @@
 
   python3 measure.py run --variant stock --label my-laptop
   python3 measure.py run --variant klin  --label my-laptop
+  python3 measure.py run --variant package --firefox PATH/TO/Klin/core/klin.exe --label my-laptop
   python3 measure.py compare result-stock.json result-klin.json
 
 What it measures, per site and per scenario (cold cache, warm cache, idle tabs):
@@ -129,14 +130,15 @@ def find_firefox(arg):
 def klin_prefs():
     out = []
     for line in open(REPO / "config/prefs/klin.js"):
-        m = re.match(r'\s*pref\((".*?"),\s*(.*)\);', line)
-        if m: out.append(f"user_pref({m.group(1)}, {m.group(2).split('//')[0].strip()});")
+        m = re.match(r'\s*pref\((".*?"),\s*(.*?)\);\s*(//.*)?$', line)  # a value may hold "//" (addresses): cut only the comment after ");"
+        if m: out.append(f"user_pref({m.group(1)}, {m.group(2).strip()});")
     return out
 
 def get_ubo(workdir):
     meta = json.load(open(REPO / "build/third-party.json"))["ublock-origin"]
     xpi = workdir / "ubo.xpi"
-    if not xpi.exists(): urllib.request.urlretrieve(meta["source"], xpi)
+    if not xpi.exists() or hashlib.sha256(xpi.read_bytes()).hexdigest() != meta["sha256"]:  # fetch again when the pin changed
+        urllib.request.urlretrieve(meta["source"], xpi)
     digest = hashlib.sha256(xpi.read_bytes()).hexdigest()
     return xpi, digest == meta["sha256"], digest
 
@@ -155,10 +157,12 @@ def one_run(a, sites, run_no, workdir, log):
              'user_pref("datareporting.policy.firstRunURL", "");', 'user_pref("browser.aboutwelcome.enabled", false);']
     if a.variant == "klin":
         prefs += klin_prefs()
-        if a.allow_http: prefs.append('user_pref("dom.security.https_only_mode", false);')
+    # "package" is the real Klin as built (its own prefs, policies and bundled extensions): only the proxy prefs above are added.
+    if a.variant != "stock" and a.allow_http: prefs.append('user_pref("dom.security.https_only_mode", false);')
     (prof / "user.js").write_text("\n".join(prefs) + "\n")
     cmd = [ff, "--marionette", "--no-remote", "--profile", str(prof), "about:blank"] + (["--headless"] if a.headless else [])
     env = {k: v for k, v in os.environ.items() if "proxy" not in k.lower()}
+    if a.variant == "package": env["MOZ_REMOTE_ALLOW_SYSTEM_ACCESS"] = "1"  # to read which extensions are active
     fx = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     res = {"run": run_no, "cold": {}, "warm": {}, "idle": {}}
     try:
@@ -167,7 +171,17 @@ def one_run(a, sites, run_no, workdir, log):
             xpi, ok, digest = get_ubo(workdir); mn.cmd("Addon:Install", {"path": str(xpi), "temporary": False})
             res["ublock"] = {"sha256": digest, "matches_pinned_version": ok}
         mn.cmd("WebDriver:SetTimeouts", {"pageLoad": 60000, "script": 30000})
+        if a.warmup is None: a.warmup = 60 if a.variant == "package" else 20  # the package fetches uBlock Origin at its first start
         log(f"  warm-up {a.warmup}s (browser start-up traffic is not counted)"); time.sleep(a.warmup)
+        if a.variant == "package":  # record what is really active, so a missing blocker shows in the result
+            mn.cmd("Marionette:SetContext", {"value": "chrome"})
+            r = mn.cmd("WebDriver:ExecuteAsyncScript", {"args": [], "script": """const done = arguments[arguments.length - 1];
+                const {AddonManager} = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+                AddonManager.getAddonsByTypes(["extension"]).then(l => done(l.filter(x => x.isActive && !x.isSystem).map(x => x.id + " " + x.version)));"""})
+            mn.cmd("Marionette:SetContext", {"value": "content"})
+            res["extensions_active"] = sorted(r["value"] if isinstance(r, dict) else r)
+            if not any(x.startswith("uBlock0@") for x in res["extensions_active"]):
+                log("  WARNING: uBlock Origin is not active (no internet at the first start?); this run measures Klin without its blocker")
 
         def window(fn):
             s0, c0, e0, t0 = proxy.snapshot(), cpu_seconds(root), energy_j(), time.time()
@@ -224,6 +238,7 @@ def summarize(runs):
     return out
 
 def cmd_run(a):
+    if a.variant == "package" and not a.firefox: sys.exit("For the package variant pass the Klin program with --firefox, e.g. --firefox %USERPROFILE%\\Klin-test9\\Klin\\core\\klin.exe")
     if psutil is None: sys.exit("Missing helper. Run once:  python3 -m pip install psutil")
     sites = [l.strip() for l in open(a.sites) if l.strip() and not l.startswith("#")]
     workdir = Path.home() / ".klin-baseline"; workdir.mkdir(exist_ok=True)
@@ -234,7 +249,7 @@ def cmd_run(a):
         log(f"Run {i}/{a.runs}"); runs.append(one_run(a, sites, i, workdir, log))
     result = {"label": a.label, "variant": a.variant, "date": time.strftime("%Y-%m-%d %H:%M"), "machine": {"os": platform.platform(), "cpu_cores": os.cpu_count(),
               "ram_gb": round(psutil.virtual_memory().total / 1e9, 1), "python": platform.python_version(), "headless": a.headless,
-              "energy_counter": energy_j() is not None}, "settings": {"settle_s": a.settle, "idle_s": a.idle, "runs": a.runs},
+              "energy_counter": energy_j() is not None, "browser": find_firefox(a.firefox)}, "settings": {"settle_s": a.settle, "idle_s": a.idle, "runs": a.runs},
               "summary": summarize(runs), "runs": runs}
     out = Path(a.out or f"result-{a.variant}.json"); out.write_text(json.dumps(result, indent=1))
     log(f"\nDone. Result saved in: {out.resolve()}")
@@ -259,9 +274,9 @@ def cmd_compare(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); sp = p.add_subparsers(dest="c", required=True)
-    r = sp.add_parser("run"); r.add_argument("--variant", choices=["stock", "klin"], required=True); r.add_argument("--label", default="")
+    r = sp.add_parser("run"); r.add_argument("--variant", choices=["stock", "klin", "package"], required=True); r.add_argument("--label", default="")
     r.add_argument("--firefox"); r.add_argument("--sites", default=str(HERE / "sites.txt")); r.add_argument("--runs", type=int, default=3)
-    r.add_argument("--warmup", type=int, default=20); r.add_argument("--settle", type=int, default=10); r.add_argument("--idle", type=int, default=300)
+    r.add_argument("--warmup", type=int, default=None); r.add_argument("--settle", type=int, default=10); r.add_argument("--idle", type=int, default=300)
     r.add_argument("--headless", action="store_true"); r.add_argument("--out"); r.add_argument("--allow-http", action="store_true")
     r.add_argument("--map", action="append", default=[], help="test only: host=ip:port")
     c = sp.add_parser("compare"); c.add_argument("a"); c.add_argument("b")

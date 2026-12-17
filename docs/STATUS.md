@@ -121,3 +121,4 @@ The pages of `username-check`, `alias-registry` and `privacy-level` are on the s
 **newtab 0.1.4 signed and pinned (17 Dec 2026):** signed by the owner, published in `extensions-0.2`; signature, id, version and the new tab listeners checked on the downloaded file; pinned (sha256 `4f9c8b6a…`). Bundle test passes. Not yet seen on screen: needs `Klin-test9` (second and third start, connections chip, help pages, whether `Klin.bat` is emptied again).
 
 **Klin-test9 (owner, 17 Dec 2026):** on Windows the first tab is Klin's start page at the second and third start too: the second-start fix works on screen. Still to see: connections chip, help pages, whether `Klin.bat` is emptied again.
+All checks of the first Windows test package pass (owner, 17 Dec 2026): connections page opens from the start page, help opens inside Klin, restarts give no errors and `Klin.bat` stayed intact.

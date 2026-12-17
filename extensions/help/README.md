@@ -10,5 +10,5 @@ Test: `python3 tests/acceptance/help/run.py FIREFOX_DIR` (5 checks, passed on Fi
 
 Limits:
 - Six topics only; the text is a first draft and needs the owner's review (Italian especially). Firefox has hundreds of help pages: any link not matched shows all topics, not a specific answer.
-- Not yet signed or bundled: needs `build/sign-extensions.py` (owner) and an entry in `build/third-party.json`. Until then the help prefs point to an extension that is not in a package, so the "Learn more" buttons would open an empty address. Do not ship the prefs without the bundled extension.
+- Signed and bundled (0.1.1, release `extensions-0.2`, pinned in `build/third-party.json`).
 - The pinned address is an ordinary random UUID chosen once; it is not secret.

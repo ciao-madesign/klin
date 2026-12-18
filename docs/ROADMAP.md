@@ -18,6 +18,8 @@ Durations are not guaranteed. Mobile and Tor must never delay the desktop V1.
 
 Every phase is judged on accessibility, speed and appearance (`QUALITY.md`). Phase 1 adds the list of minimum requirements and tested systems, offline install, data import and export, a keyboard and screen reader test, and the speed comparison with stock Firefox.
 
+**Own build (ADR 0012):** Phase 1 interface work starts as a prototype on stock Firefox; before the first public release Klin switches to its own build from Mozilla's source (few patches, automated, security releases followed within days), if the conditions of ADR 0012 hold. A full fork stays excluded.
+
 Modes (P48): chosen with one click in Phase 1 (minimalist, reading, privacy, productivity base), energy saving in Phase 2, rules set by the user in Phase 3. No adaptation learnt from behaviour.
 
 Search Intelligence V1 (domain filtering, sponsored results, duplicates, rules, original/modified view) ships with Phase 1–2.

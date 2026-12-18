@@ -52,5 +52,8 @@ Fill in when a module is added or changed; keep the answers in the module's READ
 | Follows `STYLE.md`; screenshots updated? | |
 | What it does **not** cover (stated on screen and in the README)? | |
 
-## 6. Not done yet
+## 6. Scope
+The pillars and the check apply to every Klin module and to its sub-projects and spin-offs: N4S (P45) and N4S Box (P46) included. For the Box, add: minimum hardware stated, installation with no technical skill, delay in the traffic path measured, bypass on fault tested.
+
+## 7. Not done yet
 No list of minimum requirements and tested systems exists yet, no offline install, no import/export of data, no screen reader or keyboard test, no speed comparison against Firefox (a separate session prepares the baseline). Each is a task for Phase 1, with the dashboard and workspaces.

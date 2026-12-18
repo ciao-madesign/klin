@@ -95,3 +95,5 @@ Where to put the most effort against LibreWolf and Opera (credibility, trust, us
 3. ~~Signing of the extensions~~ done 14 Nov 2026 (ADR 0010; pre-release `extensions-0.1`, pinned, bundled). Tested in the signed bundle: `onInstalled` and the private-window grant in the signed build.
 4. Connections page step 3 (live state and switches; needs privileged code, ADR).
 5. Dashboard and workspaces (Phase 1), then Phase 2 monitors.
+
+Quality pillars (accessibility, speed, appearance) decided on 18 Dec 2026: `docs/QUALITY.md`.

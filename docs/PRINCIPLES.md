@@ -48,3 +48,4 @@ The specification lists technical priorities, not values. → P36 (charter and g
 5. **Safe Browsing: kept on, explained and switchable.** The connections page says what Google can see; a real switch comes with its step 3.
 6. **Firefox's own AI features stay off.** Klin's AI is opt-in and uses local Ollama.
 7. **Honest private window: no Firefox patch.** An extension carries the message (P22). Keeps the number of patches at zero for now (ADR 0001).
+8. **Three product qualities: accessibility, speed, appearance** (18 Dec 2026). Definitions, conflict rules and a per-module check are in `QUALITY.md`. Accessibility comes before everything; privacy comes before speed.

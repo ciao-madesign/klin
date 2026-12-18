@@ -35,6 +35,9 @@ Three paths were compared (owner, 18 Dec 2026):
 - It does not promise a date for the switch: it depends on the build test and on the costs.
 - It does not change the order "config, then extension, then patch": an own build makes patches possible, not preferred.
 
+## Build test, first attempt (18 Dec 2026)
+Linux, cloud machine (4 cores, 15 GB memory). Firefox 160.0 release source from `archive.mozilla.org` (SHA-512 checked against `SHA512SUMS`), about 0.8 GB download, 4.9 GB unpacked. Branding copied from `browser/branding/unofficial` with the names set to Klin; `--with-app-name=klin`. Needed: clang/LLVM 19 or newer (Ubuntu's clang 18 is refused; clang 20 used), cbindgen 0.29.4 or newer, lld, the GTK 3 and audio development packages; Mozilla's toolchain download (`mach bootstrap`) was not used, because its host is not reachable from the cloud session. **Configure succeeded. The compile itself was stopped by the owner's choice at the start** (to avoid using paid compute in the cloud), so build time, disk and memory are not measured yet. Next attempt: on the owner's computer.
+
 ## Consequences
 - `ROADMAP.md`: the switch to B is a gate before the first public release; Phase 1 interface work starts as a prototype on A.
 - `patches/` gets its first real patches only after the switch, each with an ADR.

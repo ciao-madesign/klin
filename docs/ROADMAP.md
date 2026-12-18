@@ -10,7 +10,7 @@ Durations are not guaranteed. Mobile and Tor must never delay the desktop V1.
 - **Phase 4 – Tor mode.** It is the base of the "Maximum" level (P29, formerly "Anonymous") and of routing rules (P32).
 - **Phase 5 – Mobile:** Android (GeckoView), local sync, iOS evaluation.
 
-Every phase is judged on accessibility, speed and appearance (`QUALITY.md`). Phase 1 adds an automated accessibility check, a screen reader test and the speed comparison with stock Firefox.
+Every phase is judged on accessibility, speed and appearance (`QUALITY.md`). Phase 1 adds the list of minimum requirements and tested systems, offline install, data import and export, a keyboard and screen reader test, and the speed comparison with stock Firefox.
 
 Search Intelligence V1 (domain filtering, sponsored results, duplicates, rules, original/modified view) ships with Phase 1–2.
 Note: AI is "Core" in the spec but scheduled in Phase 3; the roadmap wins.

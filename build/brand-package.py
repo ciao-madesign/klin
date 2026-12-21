@@ -72,7 +72,7 @@ def repack(omni, main=True):
     for name, text in (FILES.items() if main else ()):
         f = tmp / name
         if not f.exists():
-            sys.exit("missing %s in %s: not Firefox 160 en-US?" % (name, omni))
+            sys.exit("missing %s in %s: not Firefox 160/161 en-US?" % (name, omni))
         f.write_text(text)
     for name, src in (IMAGES.items() if main else ()):
         if (tmp / name).exists():

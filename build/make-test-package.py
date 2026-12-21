@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Make a test copy of Klin you can run like a normal program (Windows), without touching your Firefox.
 
-    python build/make-test-package.py [OUTPUT_DIR]          (Windows: downloads Firefox 160.0)
+    python build/make-test-package.py [OUTPUT_DIR]          (Windows: downloads Firefox 161.0)
     python build/make-test-package.py OUTPUT_DIR --use-dir FIREFOX_DIR   (any system: use a Firefox folder you already have)
 
-What it does: downloads the official Firefox 160.0 installer from archive.mozilla.org and checks its SHA-512
+What it does: downloads the official Firefox 161.0 installer from archive.mozilla.org and checks its SHA-512
 (fails if different), unpacks it WITHOUT installing it (/ExtractDir), adds Klin's settings (config/prefs,
 config/policies), adds the signed extensions (build/bundle-third-party.py) and writes Klin.bat, which starts
 it with its own profile folder (KlinProfile), next to your normal Firefox. Delete the output folder to remove everything.
@@ -13,8 +13,8 @@ This is a test package, not a release: no installer, no icon or name of its own,
 import hashlib, importlib.util, os, pathlib, shutil, subprocess, sys, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-URL = "https://archive.mozilla.org/pub/firefox/releases/160.0/win64/en-US/Firefox%20Setup%20160.0.exe"
-SHA512 = "d8775c051cc5f5330386a002fec915d2d057b33bbf7e19037d9f65f094d651f63e2302ada829a4cede9a05a24c015db4acb4f56a34d4147beada984487e9c53c"  # from archive.mozilla.org/pub/firefox/releases/160.0/SHA512SUMS, 14 Nov 2026
+URL = "https://archive.mozilla.org/pub/firefox/releases/161.0/win64/en-US/Firefox%20Setup%20161.0.exe"
+SHA512 = "39d71027ff2625a58cf88a7ae03ebf41e37612914637960dd3f1b2609a41465cfc46b1f0e2b23f0e420510a00a0f423e9ecde96060d359a075d5c7e7e574fc4d"  # from archive.mozilla.org/pub/firefox/releases/161.0/SHA512SUMS (Mozilla release signature checked), 21 Dec 2026
 
 def find_firefox(base):
     for p in [base, base / "core"] + [d for d in base.iterdir() if d.is_dir()]:
@@ -38,7 +38,7 @@ def main(argv):
             sys.exit("Downloading the Windows installer only works on Windows; use --use-dir.")
         out.mkdir(parents=True)
         exe = out / "firefox-setup.exe"
-        print("Downloading Firefox 160.0 ...")
+        print("Downloading Firefox 161.0 ...")
         urllib.request.urlretrieve(URL, exe)
         got = hashlib.sha512(exe.read_bytes()).hexdigest()
         if got != SHA512:

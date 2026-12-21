@@ -1,0 +1,10 @@
+# Klin own build, test configuration (ADR 0012). Copied into the Firefox source folder by prepare-source.py.
+ac_add_options --enable-application=browser
+ac_add_options --with-branding=browser/branding/klin
+ac_add_options --with-app-name=klin
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-klin

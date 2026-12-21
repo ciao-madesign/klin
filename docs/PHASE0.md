@@ -9,7 +9,7 @@ Goal: prototype and final decision on the technical base.
 | Obtain upstream Firefox | Done | Firefox 160.0 tarball downloaded and SHA-512 verified; hosts now allowed in the environment |
 | uBlock Origin test | Done | v1.76.0 works; see `tests/acceptance/ubo` and findings below |
 | WebExtensions test (storage, content scripts, network stats) | Done | MV2 and MV3 probe on Firefox 160.0, see findings and `tests/acceptance/webext`. Browser-driving tooling for tests: `tests/tools/marionette.py` |
-| Traffic/CPU/RAM/energy baseline | Tools ready (also for the real Klin package, 17 Dec 2026), measurement pending | `tests/baseline/tools/measure.py`; to be run on a real computer with internet (see `tests/baseline/README.md`) |
+| Traffic/CPU/RAM/energy baseline | Traffic and memory measured 21 Dec 2026 (`BASELINE.md`); CPU to measure again | `tests/baseline/tools/measure.py`; to be run on a real computer with internet (see `tests/baseline/README.md`) |
 | Ollama integration check | Done | Real Ollama 0.40.16 + qwen2.5:0.5b (CPU only); see findings |
 | Mozilla connections audit | Done (idle) | See `CONNECTIONS.md`: 11 destinations down to 6 |
 | Storage decision (SQLite vs IndexedDB) | Done | IndexedDB for V1, see ADR 0003 and benchmark |

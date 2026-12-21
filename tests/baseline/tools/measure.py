@@ -98,12 +98,23 @@ except ImportError: psutil = None
 def procs(root):
     try: return [root] + root.children(recursive=True)
     except Exception: return []
-def cpu_seconds(root):
-    t = 0.0
-    for p in procs(root):
-        try: c = p.cpu_times(); t += c.user + c.system
-        except Exception: pass
-    return t
+class CpuMeter:
+    """CPU time of the browser and all its processes, also those that have ended: Firefox closes content processes
+    while it runs, and their time would vanish from a plain sum (that gave negative numbers). Sampled twice a second."""
+    def __init__(self, root):
+        self.root, self.seen, self.lock = root, {}, threading.Lock()
+        threading.Thread(target=self._loop, daemon=True).start()
+    def _sample(self):
+        for p in procs(self.root):
+            try:
+                c = p.cpu_times(); key = (p.pid, p.create_time())
+                with self.lock: self.seen[key] = max(self.seen.get(key, 0.0), c.user + c.system)
+            except Exception: pass
+    def _loop(self):
+        while True: self._sample(); time.sleep(0.5)
+    def total(self):
+        self._sample()
+        with self.lock: return sum(self.seen.values())
 def mem_mb(root):
     t = 0
     for p in procs(root):
@@ -159,6 +170,8 @@ def one_run(a, sites, run_no, workdir, log):
         prefs += klin_prefs()
     # "package" is the real Klin as built (its own prefs, policies and bundled extensions): only the proxy prefs above are added.
     if a.variant != "stock" and a.allow_http: prefs.append('user_pref("dom.security.https_only_mode", false);')
+    for kv in a.pref:  # test one setting at a time, e.g. --pref media.autoplay.default=1
+        k, v = kv.split("=", 1); prefs.append(f'user_pref("{k}", {v});')
     (prof / "user.js").write_text("\n".join(prefs) + "\n")
     cmd = [ff, "--marionette", "--no-remote", "--profile", str(prof), "about:blank"] + (["--headless"] if a.headless else [])
     env = {k: v for k, v in os.environ.items() if "proxy" not in k.lower()}
@@ -166,7 +179,7 @@ def one_run(a, sites, run_no, workdir, log):
     fx = subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     res = {"run": run_no, "cold": {}, "warm": {}, "idle": {}}
     try:
-        mn = Marionette(); root = psutil.Process(fx.pid)
+        mn = Marionette(); root = psutil.Process(fx.pid); cpu = CpuMeter(root)
         if a.variant == "klin":
             xpi, ok, digest = get_ubo(workdir); mn.cmd("Addon:Install", {"path": str(xpi), "temporary": False})
             res["ublock"] = {"sha256": digest, "matches_pinned_version": ok}
@@ -184,10 +197,10 @@ def one_run(a, sites, run_no, workdir, log):
                 log("  WARNING: uBlock Origin is not active (no internet at the first start?); this run measures Klin without its blocker")
 
         def window(fn):
-            s0, c0, e0, t0 = proxy.snapshot(), cpu_seconds(root), energy_j(), time.time()
+            s0, c0, e0, t0 = proxy.snapshot(), cpu.total(), energy_j(), time.time()
             extra = fn()
             time.sleep(a.settle)
-            s1, c1, e1, t1 = proxy.snapshot(), cpu_seconds(root), energy_j(), time.time()
+            s1, c1, e1, t1 = proxy.snapshot(), cpu.total(), energy_j(), time.time()
             hosts, rx, tx = {}, 0, 0
             for h, v in s1.items():
                 d = [v[i] - s0.get(h, [0, 0, 0])[i] for i in range(3)]
@@ -249,7 +262,7 @@ def cmd_run(a):
         log(f"Run {i}/{a.runs}"); runs.append(one_run(a, sites, i, workdir, log))
     result = {"label": a.label, "variant": a.variant, "date": time.strftime("%Y-%m-%d %H:%M"), "machine": {"os": platform.platform(), "cpu_cores": os.cpu_count(),
               "ram_gb": round(psutil.virtual_memory().total / 1e9, 1), "python": platform.python_version(), "headless": a.headless,
-              "energy_counter": energy_j() is not None, "browser": find_firefox(a.firefox)}, "settings": {"settle_s": a.settle, "idle_s": a.idle, "runs": a.runs},
+              "energy_counter": energy_j() is not None, "browser": find_firefox(a.firefox)}, "settings": {"prefs": a.pref, "settle_s": a.settle, "idle_s": a.idle, "runs": a.runs},
               "summary": summarize(runs), "runs": runs}
     out = Path(a.out or f"result-{a.variant}.json"); out.write_text(json.dumps(result, indent=1))
     log(f"\nDone. Result saved in: {out.resolve()}")
@@ -278,6 +291,7 @@ if __name__ == "__main__":
     r.add_argument("--firefox"); r.add_argument("--sites", default=str(HERE / "sites.txt")); r.add_argument("--runs", type=int, default=3)
     r.add_argument("--warmup", type=int, default=None); r.add_argument("--settle", type=int, default=10); r.add_argument("--idle", type=int, default=300)
     r.add_argument("--headless", action="store_true"); r.add_argument("--out"); r.add_argument("--allow-http", action="store_true")
+    r.add_argument("--pref", action="append", default=[], help="extra setting NAME=VALUE (value as in prefs.js, strings in quotes)")
     r.add_argument("--map", action="append", default=[], help="test only: host=ip:port")
     c = sp.add_parser("compare"); c.add_argument("a"); c.add_argument("b")
     a = p.parse_args(); cmd_run(a) if a.c == "run" else cmd_compare(a)

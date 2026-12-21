@@ -55,3 +55,4 @@ Review of the Italian text; charter approval (P36). (Theme switch dropped: dark 
 - Done 17 Dec 2026: first Windows test package (`Klin-test9`) checked on screen: all fine. Next: energy and traffic baseline, Klin's own update path (before giving Klin to anyone), then level C.
 - 17 Dec 2026: baseline tool can measure the real Klin package (`--variant package`). Next: owner runs stock and package on Windows, then compare.
 - Done 21 Dec 2026: first baseline (`docs/BASELINE.md`). Extra video traffic caused by Firefox 160, not Klin; autoplay kept. Next: build Klin on Firefox 161, measure again (CPU too).
+- 21 Dec 2026: package script moved to Firefox 161.0, checked on Linux. Next: `Klin-test10` on Windows, check on screen, measure again (traffic and CPU). Fix the two old test failures (cookie-banners pin, private-window temporary install).

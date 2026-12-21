@@ -188,6 +188,10 @@ def one_run(a, sites, run_no, workdir, log):
         log(f"  warm-up {a.warmup}s (browser start-up traffic is not counted)"); time.sleep(a.warmup)
         if a.variant == "package":  # record what is really active, so a missing blocker shows in the result
             mn.cmd("Marionette:SetContext", {"value": "chrome"})
+            for ext in a.disable_addon:  # test: switch one extension off before measuring
+                mn.cmd("WebDriver:ExecuteAsyncScript", {"args": [ext], "script": """const [id, done] = [arguments[0], arguments[arguments.length - 1]];
+                    const {AddonManager} = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+                    AddonManager.getAddonByID(id).then(x => x ? x.disable().then(() => done(true)) : done(false));"""})
             r = mn.cmd("WebDriver:ExecuteAsyncScript", {"args": [], "script": """const done = arguments[arguments.length - 1];
                 const {AddonManager} = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
                 AddonManager.getAddonsByTypes(["extension"]).then(l => done(l.filter(x => x.isActive && !x.isSystem).map(x => x.id + " " + x.version)));"""})
@@ -292,6 +296,7 @@ if __name__ == "__main__":
     r.add_argument("--warmup", type=int, default=None); r.add_argument("--settle", type=int, default=10); r.add_argument("--idle", type=int, default=300)
     r.add_argument("--headless", action="store_true"); r.add_argument("--out"); r.add_argument("--allow-http", action="store_true")
     r.add_argument("--pref", action="append", default=[], help="extra setting NAME=VALUE (value as in prefs.js, strings in quotes)")
+    r.add_argument("--disable-addon", action="append", default=[], help="package only, test: extension id to switch off before measuring")
     r.add_argument("--map", action="append", default=[], help="test only: host=ip:port")
     c = sp.add_parser("compare"); c.add_argument("a"); c.add_argument("b")
     a = p.parse_args(); cmd_run(a) if a.c == "run" else cmd_compare(a)

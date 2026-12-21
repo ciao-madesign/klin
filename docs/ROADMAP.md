@@ -54,4 +54,4 @@ Review of the Italian text; charter approval (P36). (Theme switch dropped: dark 
 - Done 17 Dec 2026: `newtab` 0.1.4 (second-start fix) signed and pinned. Next: `Klin-test9` on Windows, check the second and third start, connections chip, help, restart.
 - Done 17 Dec 2026: first Windows test package (`Klin-test9`) checked on screen: all fine. Next: energy and traffic baseline, Klin's own update path (before giving Klin to anyone), then level C.
 - 17 Dec 2026: baseline tool can measure the real Klin package (`--variant package`). Next: owner runs stock and package on Windows, then compare.
-- Done 21 Dec 2026: first baseline (`docs/BASELINE.md`). Open: autoplay setting (owner), CPU to measure again with the fixed tool.
+- Done 21 Dec 2026: first baseline (`docs/BASELINE.md`). Extra video traffic caused by Firefox 160, not Klin; autoplay kept. Next: build Klin on Firefox 161, measure again (CPU too).

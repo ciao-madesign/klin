@@ -56,9 +56,18 @@ Short checks on the two video sites (1 run, 2 min idle, Klin 161):
 | Klin without uBlock Origin | 6.3 | 11.9 |
 | Klin with Firefox's autoplay setting (muted video allowed) | 6.0 | 34.6 |
 
-uBlock Origin is not the cause. Allowing autoplay makes it much worse (the weather.com video streams), so Klin's autoplay block helps. Open: what in Klin makes these pages load the video while stock does not (stock also downloads less on the first visit of weather.com, 3.5 vs 10.7 MB). Next check: stock with half of Klin's prefs at a time.
+uBlock Origin is not the cause. Allowing autoplay makes it much worse (the weather.com video streams), so Klin's autoplay block helps.
 
-Klin uses more CPU than stock (about 30 to 60% more in this run). Not yet known how much comes from the video, uBlock Origin or Klin's extensions.
+### Causes found (22 Dec 2026, about 20 short runs on the two video sites)
+
+1. **weather.com: language, not Klin.** The owner's installed Firefox is Italian; the Klin package is built from the en-US installer. weather.com serves English visitors a page with a video and Italian visitors a page without it. Found by elimination: Klin with no policies, no extensions and no Klin prefs still loaded the video; Klin's files with the stock root `omni.ja` (which holds the language) did not. Check: Klin as built with page language Italian (`intl.accept_languages`) gave 0.17 MB on the second visit and no video while idle. So this part of the gap is an unfair comparison, not extra consumption.
+2. **nasa.gov: Klin's autoplay block.** Stock Firefox with only Klin's two autoplay prefs (`media.autoplay.default=5`, `blocking_policy=2`) fetches the nasa.gov video again on every visit and while the tab is open (5.5 MB); without them, 0. A blocked video is not kept, so it is fetched again. Turning video preloading off (`media.preload.default/auto=0`) does not help. Allowing muted autoplay fixes nasa.gov but makes English weather.com stream (34 MB idle).
+
+Excluded, each tested: uBlock Origin, all 14 Klin extensions, policies, the branding of `browser/omni.ja`, the program name, the measuring tool's package path.
+
+Next: measure again with the same language on both sides; decide how Klin stops a blocked video from downloading at all (owner idea): an extension that stops video loading until the user clicks, or an engine patch (level C).
+
+Klin uses more CPU than stock (about 30 to 60% more in this run); part of it is the video above. To measure again with the same language.
 
 ## Not measured
 

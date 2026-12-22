@@ -183,6 +183,8 @@ def one_run(a, sites, run_no, workdir, log):
         if a.variant == "klin":
             xpi, ok, digest = get_ubo(workdir); mn.cmd("Addon:Install", {"path": str(xpi), "temporary": False})
             res["ublock"] = {"sha256": digest, "matches_pinned_version": ok}
+        for path in a.add_addon:  # test: an extension not yet in the package, installed for this run only
+            mn.cmd("Addon:Install", {"path": str(Path(path).resolve()), "temporary": True})
         mn.cmd("WebDriver:SetTimeouts", {"pageLoad": 60000, "script": 30000})
         if a.warmup is None: a.warmup = 60 if a.variant == "package" else 20  # the package fetches uBlock Origin at its first start
         log(f"  warm-up {a.warmup}s (browser start-up traffic is not counted)"); time.sleep(a.warmup)
@@ -266,7 +268,7 @@ def cmd_run(a):
         log(f"Run {i}/{a.runs}"); runs.append(one_run(a, sites, i, workdir, log))
     result = {"label": a.label, "variant": a.variant, "date": time.strftime("%Y-%m-%d %H:%M"), "machine": {"os": platform.platform(), "cpu_cores": os.cpu_count(),
               "ram_gb": round(psutil.virtual_memory().total / 1e9, 1), "python": platform.python_version(), "headless": a.headless,
-              "energy_counter": energy_j() is not None, "browser": find_firefox(a.firefox)}, "settings": {"prefs": a.pref, "settle_s": a.settle, "idle_s": a.idle, "runs": a.runs},
+              "energy_counter": energy_j() is not None, "browser": find_firefox(a.firefox)}, "settings": {"prefs": a.pref, "added_addons": a.add_addon, "disabled_addons": a.disable_addon, "settle_s": a.settle, "idle_s": a.idle, "runs": a.runs},
               "summary": summarize(runs), "runs": runs}
     out = Path(a.out or f"result-{a.variant}.json"); out.write_text(json.dumps(result, indent=1))
     log(f"\nDone. Result saved in: {out.resolve()}")
@@ -298,5 +300,6 @@ if __name__ == "__main__":
     r.add_argument("--pref", action="append", default=[], help="extra setting NAME=VALUE (value as in prefs.js, strings in quotes)")
     r.add_argument("--disable-addon", action="append", default=[], help="package only, test: extension id to switch off before measuring")
     r.add_argument("--map", action="append", default=[], help="test only: host=ip:port")
+    r.add_argument("--add-addon", action="append", default=[], help="test only: extension folder to install for this run (temporary)")
     c = sp.add_parser("compare"); c.add_argument("a"); c.add_argument("b")
     a = p.parse_args(); cmd_run(a) if a.c == "run" else cmd_compare(a)

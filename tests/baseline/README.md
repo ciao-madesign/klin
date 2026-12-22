@@ -22,6 +22,7 @@ python3 measure.py compare result-stock.json result-package.json > comparison.md
 Klin fetches uBlock Origin from Mozilla at its first start, so the package variant waits 60 s before measuring and records which extensions were active; it warns if uBlock Origin was missing.
 
 To test one setting, add `--pref NAME=VALUE` (value as in `prefs.js`, strings in quotes), e.g. `--pref media.autoplay.default=1`.
+For the package only: `--disable-addon ID` switches one bundled extension off before measuring. `--add-addon FOLDER` installs an extension that is not in the package yet, for that run only (e.g. `--add-addon extensions/video-hold`).
 
 On Windows use `python` instead of `python3`. Quick test (about 10 minutes): add `--runs 1 --idle 60` to the two `run` commands.
 

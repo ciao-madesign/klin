@@ -29,11 +29,40 @@ Cause found (21 Dec 2026, same PC, weather.com and nasa.gov, short runs): **Fire
 
 So Firefox 160 does not reuse that video from its cache and 161 does; Klin's settings, policies and extensions do not change it. The autoplay setting is not the cause either: across four combinations the total was the same (about 61 MB for three video sites, 2 runs each); the single-run hint of the first check was noise. On nasa.gov allowing muted autoplay saved about 4 MB on the second visit, a small effect.
 
-Consequence: building Klin on Firefox 161 should remove most of the gap. This also needs Klin's own update path (Firefox security fixes), which is open.
+Consequence expected then: building Klin on Firefox 161 should remove most of the gap. **Not confirmed** by the measurement on 161 below. This also needs Klin's own update path (Firefox security fixes), which is open.
+
+## Second measurement: Klin on Firefox 161 (22 Dec 2026)
+
+Same PC, same 10 sites, 3 runs: stock Firefox 161.0 vs the Klin package `Klin-test10` (Firefox 161.0). Tool with the CPU fix.
+
+| Total, median of runs | stock 161 | Klin 161 |
+|---|---|---|
+| first visit (empty cache), MB | 81.6 | 51.8 (−37%) |
+| second visit (cache), MB | 4.9 | 12.2 |
+| 10 tabs left open for 5 min, MB | 2.3 | 14.3 |
+| CPU seconds, first visit (sum of pages) | 39.7 | 51.3 |
+| CPU seconds, second visit | 24.4 | 38.8 |
+| CPU seconds, 5 min idle | 11.5 | 17.8 |
+| memory with 10 tabs, MB | 1015 | 1116 |
+| other hosts contacted while idle | 108 | 58 |
+
+Klin still downloads less and contacts fewer other hosts on the first visit. The video gap did **not** go away on 161: in all 3 runs Klin fetched the weather.com video (`v.w-x.co`, about 6 MB) on the second visit and again while idle (5.8 MB), and nasa.gov 3.5 to 8.8 MB; stock 161 fetched no video from these two hosts while idle. So Firefox 160 was not the whole cause.
+
+Short checks on the two video sites (1 run, 2 min idle, Klin 161):
+
+| Test | 2nd visit weather.com, MB | idle, MB |
+|---|---|---|
+| Klin as built | 6.0 | 12.8 (10 tabs) |
+| Klin without uBlock Origin | 6.3 | 11.9 |
+| Klin with Firefox's autoplay setting (muted video allowed) | 6.0 | 34.6 |
+
+uBlock Origin is not the cause. Allowing autoplay makes it much worse (the weather.com video streams), so Klin's autoplay block helps. Open: what in Klin makes these pages load the video while stock does not (stock also downloads less on the first visit of weather.com, 3.5 vs 10.7 MB). Next check: stock with half of Klin's prefs at a time.
+
+Klin uses more CPU than stock (about 30 to 60% more in this run). Not yet known how much comes from the video, uBlock Origin or Klin's extensions.
 
 ## Not measured
 
-- CPU: the first run's CPU numbers are wrong (some negative): processes that closed during a step were dropped from the sum. Fixed in the tool (CPU now counts ended processes too); CPU must be measured again, best with Klin on Firefox 161.
+- CPU of the first run (21 Dec): wrong (some negative), tool fixed since; measured again on 161 above.
 - Energy: Windows gives no energy counter to this tool; CPU time is the indicator.
 - Video page scenario and the 30 min idle of the method (`PHASE0.md`): not run.
 - The first page of each Klin run includes some uBlock Origin filter-list traffic (seen in the trial).

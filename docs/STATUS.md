@@ -143,3 +143,5 @@ Trial on the owner's Windows PC (21 Dec 2026, 2 sites, 1 run): the package varia
 
 **Video on click measured on the owner's PC (24 Dec 2026):** Klin-test10 plus the extension, nasa.gov and weather.com, 1 run: second visits 1.6 and 0.18 MB (before 5.9 and 6.3), 2 tabs idle for 2 min 0.25 MB (before 11.9). The site videos are no longer downloaded; an embedded YouTube player on nasa.gov still fetches about 1.5 MB per visit. Full 10-site measurement still to do. Details in `docs/BASELINE.md`.
 
+**Full measurement with Video on click (24 Dec 2026):** owner's PC, 10 sites, 3 runs, Klin-test10 + `video-hold`, page language Italian as the owner's Firefox. Against stock Firefox 161 (22 Dec): first visits 33.1 vs 81.6 MB (−59%), second visits 4.0 vs 4.9 MB, 10 idle tabs 1.9 vs 2.3 MB, memory 999 vs 1015 MB, half the other hosts. CPU close to stock (−12% first visits, +17% second visits, +6% idle). Klin now uses less data than Firefox in every case. Open: YouTube embeds (nasa.gov 1 MB per visit), CPU on second visits. Stock was not measured again on the same day. Tool fix: `measure.py` finds `sites.txt` when run from the repository.
+

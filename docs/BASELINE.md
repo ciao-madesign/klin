@@ -83,6 +83,23 @@ Same two sites, Klin-test10 plus `extensions/video-hold` 0.1.0 (`measure.py --ad
 
 The videos of nasa.gov and weather.com are no longer downloaded. What remains on nasa.gov (1.5 MB on each visit) is an embedded YouTube player (`googlevideo.com`), which fetches a first piece of video by itself inside its frame; to look at. Stock Firefox 161 for comparison (same tool path): 0.34 / 0.34 MB on the second visits, 0.33 MB idle. One run only: the full 10-site measurement with the extension is still to do.
 
+### Full measurement with Video on click (24 Dec 2026)
+
+Owner's PC, 10 sites, 3 runs: Klin-test10 plus `video-hold` 0.1.0, page language Italian (as the owner's Firefox), against stock Firefox 161 measured on 22 Dec (sites change from day to day, so small differences are noise).
+
+| Total, median of runs | stock 161 (22 Dec) | Klin 161 as built (22 Dec) | Klin 161 + Video on click (24 Dec) |
+|---|---|---|---|
+| first visit, MB | 81.6 | 51.8 | **33.1 (−59%)** |
+| second visit, MB | 4.9 | 12.2 | **4.0 (−18%)** |
+| 10 tabs open for 5 min, MB | 2.3 | 14.3 | **1.9 (−15%)** |
+| CPU s, first visit | 39.7 | 51.3 | 35.1 |
+| CPU s, second visit | 24.4 | 38.8 | 28.5 |
+| CPU s, 5 min idle | 11.5 | 17.8 | 12.3 |
+| memory with 10 tabs, MB | 1015 | 1116 | 999 |
+| other hosts while idle | 108 | 58 | 57 |
+
+Klin now uses less data than stock Firefox in all three cases and contacts about half as many other hosts. CPU is close to stock: lower on first visits, about 15% higher on second visits (mostly theguardian.com and nasa.gov), 6% higher when idle. Left: nasa.gov second visit 0.98 MB (the embedded YouTube player); theguardian.com uses more CPU on the second visit (not looked at).
+
 ## Not measured
 
 - CPU of the first run (21 Dec): wrong (some negative), tool fixed since; measured again on 161 above.

@@ -294,7 +294,7 @@ def cmd_compare(a):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); sp = p.add_subparsers(dest="c", required=True)
     r = sp.add_parser("run"); r.add_argument("--variant", choices=["stock", "klin", "package"], required=True); r.add_argument("--label", default="")
-    r.add_argument("--firefox"); r.add_argument("--sites", default=str(HERE / "sites.txt") if (HERE / "sites.txt").exists() else str(HERE.parent / "sites.txt"))  # next to the tool when copied, else tests/baseline; r.add_argument("--runs", type=int, default=3)
+    r.add_argument("--firefox"); r.add_argument("--sites", default=str(HERE / "sites.txt") if (HERE / "sites.txt").exists() else str(HERE.parent / "sites.txt")); r.add_argument("--runs", type=int, default=3)  # sites.txt: next to the tool when copied, else tests/baseline
     r.add_argument("--warmup", type=int, default=None); r.add_argument("--settle", type=int, default=10); r.add_argument("--idle", type=int, default=300)
     r.add_argument("--headless", action="store_true"); r.add_argument("--out"); r.add_argument("--allow-http", action="store_true")
     r.add_argument("--pref", action="append", default=[], help="extra setting NAME=VALUE (value as in prefs.js, strings in quotes)")

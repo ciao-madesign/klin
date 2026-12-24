@@ -106,6 +106,21 @@ Same 2-site run as above (owner's PC, Klin-test10, 1 run), with `video-hold` 0.1
 
 The weather.com second visit read 18.7 MB, but 18.1 MB of it came from `dl.google.com` (with `update.googleapis.com` and `aus5.mozilla.org`): the browser fetching Google's Widevine module for protected video (Netflix and the like), once per new profile, which happened to fall in that window. Without it weather.com was 0.5 MB. Firefox does the same by default. Owner decision (24 Dec 2026): Klin fetches it only when a site asks for it (`media.eme.enabled` false; the site shows the browser's "enable DRM" bar).
 
+### CPU on second visits: cause found (24 Dec 2026)
+
+Owner's PC, Klin-test10, page language Italian, 2 runs each, theguardian.com/international second visit (CPU s / requests):
+
+| | CPU s | requests |
+|---|---|---|
+| stock Firefox 161 (same day) | 1.6 | 47 |
+| Klin + Video on click 0.1.1 | 4.4 | 74 |
+| Klin, uBlock Origin off | 1.45 | 47 |
+| Klin without both cookie-notice lists | 1.75 | 47 |
+| Klin with only "EasyList – Cookie Notices" (`fanboy-cookiemonster`) | 1.75 | 47 |
+| Klin with only "uBlock filters – Cookie Notices" (`ublock-cookies-easylist`) | 4.7 | 73 |
+
+Cause: the uBlock cookie list does not only hide banners; on sites without a reject button it clicks the site's own "Accept all". On theguardian.com for European visitors (`sourcepoint.theguardian.com##+js(trusted-click-element, button[title="Accept all"], …)`), so the page then loads its advertising and tracking: more requests and three times the CPU. In the list of 22 Dec 2026 about 340 of its 906 click rules press an accept-type button (234 press reject or "necessary only"). Klin's docs did not say this. nasa.gov: stock Firefox measured the same day used more CPU than Klin (7.0 against 3.5 s; the site now plays its video in Firefox).
+
 ## Not measured
 
 - CPU of the first run (21 Dec): wrong (some negative), tool fixed since; measured again on 161 above.

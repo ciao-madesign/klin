@@ -49,6 +49,7 @@ pref("browser.region.network.url", "");
 pref("network.captive-portal-service.enabled", false); // portal detection pings
 pref("media.gmp-gmpopenh264.enabled", false);          // Cisco OpenH264 download
 pref("media.gmp-gmpopenh264.visible", false);
+pref("media.eme.enabled", false);                      // Widevine (DRM) download from Google only when a site asks: the page shows "enable DRM"
 pref("identity.fxaccounts.enabled", false);            // no Firefox accounts (spec: no accounts)
 pref("network.connectivity-service.enabled", false);   // connectivity/portal check
 

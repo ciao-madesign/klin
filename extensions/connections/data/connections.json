@@ -274,6 +274,29 @@
       }
     },
     {
+      "id": "widevine",
+      "name": "Widevine module for protected video (DRM)",
+      "hosts": [
+        "dl.google.com"
+      ],
+      "operator": "Google",
+      "when": "idle",
+      "stock": true,
+      "klin": "off",
+      "evidence": "audit",
+      "purpose": "Downloads the module that plays protected video (Netflix, Prime Video, Disney+ and the like), about 18 MB.",
+      "sees": "Your IP address.",
+      "decision": "Off until needed (decided 24 Dec 2026). Firefox downloads it in every new profile; Klin only when a site asks for it and you agree.",
+      "ifOff": "Sites with protected video show a bar to enable DRM; one click enables it and the module is downloaded.",
+      "control": {
+        "type": "pref",
+        "items": [
+          "media.eme.enabled"
+        ],
+        "note": "Set to true to enable DRM (or use the bar a site shows)."
+      }
+    },
+    {
       "id": "accounts",
       "name": "Firefox Accounts and Sync",
       "hosts": [

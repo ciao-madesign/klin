@@ -317,6 +317,24 @@
   "e_openh264_name": {
     "message": "OpenH264 codec download"
   },
+  "e_widevine_purpose": {
+    "message": "Downloads the module that plays protected video (Netflix, Prime Video, Disney+ and the like), about 18 MB."
+  },
+  "e_widevine_sees": {
+    "message": "Your IP address."
+  },
+  "e_widevine_decision": {
+    "message": "Off until needed (decided 24 Dec 2026). Firefox downloads it in every new profile; Klin only when a site asks for it and you agree."
+  },
+  "e_widevine_ifOff": {
+    "message": "Sites with protected video show a bar to enable DRM; one click enables it and the module is downloaded."
+  },
+  "e_widevine_note": {
+    "message": "Set to true to enable DRM (or use the bar a site shows)."
+  },
+  "e_widevine_name": {
+    "message": "Widevine module for protected video (DRM)"
+  },
   "e_accounts_purpose": {
     "message": "Sign-in and synchronisation through a Mozilla account."
   },

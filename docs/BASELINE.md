@@ -100,6 +100,12 @@ Owner's PC, 10 sites, 3 runs: Klin-test10 plus `video-hold` 0.1.0, page language
 
 Klin now uses less data than stock Firefox in all three cases and contacts about half as many other hosts. CPU is close to stock: lower on first visits, about 15% higher on second visits (mostly theguardian.com and nasa.gov), 6% higher when idle. Left: nasa.gov second visit 0.98 MB (the embedded YouTube player); theguardian.com uses more CPU on the second visit (not looked at).
 
+### YouTube embeds held (video-hold 0.1.1, 24 Dec 2026)
+
+Same 2-site run as above (owner's PC, Klin-test10, 1 run), with `video-hold` 0.1.1: nasa.gov second visit **0.09 MB** (0.1.0: 1.6 MB); the embedded YouTube player no longer fetches video. nasa.gov first visit 9.6, weather.com first visit 3.3, idle 0.25 MB: as with 0.1.0.
+
+The weather.com second visit read 18.7 MB, but 18.1 MB of it came from `dl.google.com` (with `update.googleapis.com` and `aus5.mozilla.org`): the browser fetching Google's Widevine module for protected video (Netflix and the like), once per new profile, which happened to fall in that window. Without it weather.com was 0.5 MB. Firefox does the same by default; whether Klin should fetch it only when a site asks for it is an owner decision (open).
+
 ## Not measured
 
 - CPU of the first run (21 Dec): wrong (some negative), tool fixed since; measured again on 161 above.

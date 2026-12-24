@@ -19,6 +19,15 @@ async function load() {
 }
 function save() { return browser.storage.session.set({ [KEY]: [...allowed] }); }
 
+const EMBED_VIDEO_URLS = ["*://*.googlevideo.com/videoplayback*"];
+
+// let the request pass right after a press on the page or once the user started a video in the tab
+function hold(tabId) {
+  if (Date.now() - (touched.get(tabId) || 0) < TOUCH_MS) return undefined;
+  if (allowed && allowed.has(tabId)) return undefined; // fast path, no promise
+  return load().then((set) => (set.has(tabId) ? undefined : { cancel: true }));
+}
+
 browser.webRequest.onBeforeRequest.addListener((details) => {
   if (details.tabId < 0) return undefined;
   if (details.type === "main_frame") {
@@ -26,10 +35,16 @@ browser.webRequest.onBeforeRequest.addListener((details) => {
     touched.delete(details.tabId);
     return load().then((set) => { if (set.delete(details.tabId)) save(); return undefined; });
   }
-  if (Date.now() - (touched.get(details.tabId) || 0) < TOUCH_MS) return undefined;
-  if (allowed && allowed.has(details.tabId)) return undefined; // fast path, no promise
-  return load().then((set) => (set.has(details.tabId) ? undefined : { cancel: true }));
+  return hold(details.tabId);
 }, { urls: ["<all_urls>"], types: ["main_frame", "media"] }, ["blocking"]);
+
+// Video players embedded from YouTube fetch the video by script (not as "media") from googlevideo.com.
+// Inside an embedded frame these fetches are held the same way. On youtube.com itself (top frame) nothing
+// changes: there the user came to watch.
+browser.webRequest.onBeforeRequest.addListener((details) => {
+  if (details.tabId < 0 || details.frameId === 0) return undefined;
+  return hold(details.tabId);
+}, { urls: EMBED_VIDEO_URLS, types: ["xmlhttprequest", "media", "other"] }, ["blocking"]);
 
 browser.runtime.onMessage.addListener((message, sender) => {
   if (!message || !sender.tab) return undefined;

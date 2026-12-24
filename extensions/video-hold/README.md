@@ -2,7 +2,7 @@
 
 Video on click: videos and audio download only when you start them. Pages that start a video by themselves (news sites, background videos) no longer spend your data. Owner request, 22 Dec 2026, after the baseline (`docs/BASELINE.md`): with Klin's autoplay block Firefox still downloaded blocked videos, and fetched them again at every visit.
 
-Status: **v0.1.0, tested in Firefox 161 on Linux; signed by Mozilla (24 Dec 2026) and in the package** (ADR 0010).
+Status: **v0.1.1, tested in Firefox 161 on Linux. In the package: 0.1.0, signed by Mozilla 24 Dec 2026 (ADR 0010); 0.1.1 (YouTube embeds) not yet signed.**
 
 How it works:
 - **Videos set up by the page's scripts** (most sites and players) are held in the page (`main.js`, runs in the page's own context before the page's scripts): the address is kept aside and given to the video only when it is started. Players that feed the video themselves (Media Source) wait for the stream to open, so they download nothing either.
@@ -12,7 +12,7 @@ How it works:
 - Camera and microphone streams are not touched (they download nothing).
 - Fully local: no settings, nothing stored except, for the browser session, which tabs you started a video in.
 
-Test: `python3 tests/acceptance/video-hold/run.py FIREFOX_DIR` (local test site; counts which video files the browser really asks for; with ffmpeg it also checks that the started video plays). Passed on Firefox 161.0 Linux, 22 Dec 2026: 15/15.
+Test: `python3 tests/acceptance/video-hold/run.py FIREFOX_DIR` (local test site; counts which video files the browser really asks for; with ffmpeg it also checks that the started video plays). Passed on Firefox 161.0 Linux, 24 Dec 2026: 18/18 (also an embedded YouTube-like player).
 
 Limits (known, not yet measured on real sites):
 - For 2 seconds after each press on a page, downloads of HTML videos are not cancelled, so that the video you start gets its first bytes at once. A video that a page writes into its HTML in that moment (for example a site that changes page without loading a new one, after your click) can download.
@@ -20,4 +20,4 @@ Limits (known, not yet measured on real sites):
 - A page that really wants to bypass this can (for example by taking the video functions from a fresh frame). It is meant for ordinary sites, not for hostile ones.
 - Video in `<embed>`/`<object>` and sound made with Web Audio are not covered.
 - No per-site setting yet ("always allow video here").
-- Measured on the owner's PC (24 Dec 2026, 1 run): nasa.gov and weather.com second visits 1.6 and 0.18 MB instead of 5.9 and 6.3; two tabs idle 0.25 instead of 11.9 MB. An embedded YouTube player still fetched about 1.5 MB per visit (`googlevideo.com`): not yet handled.
+- Measured on the owner's PC (24 Dec 2026, 1 run): nasa.gov and weather.com second visits 1.6 and 0.18 MB instead of 5.9 and 6.3; two tabs idle 0.25 instead of 11.9 MB. An embedded YouTube player still fetched about 1.5 MB per visit (`googlevideo.com`): since 0.1.1 its video fetches inside an embedded frame are held too, until the user presses in the page (youtube.com itself, as top page, is not touched). Not yet measured on the real site.

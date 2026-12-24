@@ -16,7 +16,9 @@ from marionette import Firefox
 
 PORT = 8894
 BASE = "http://127.0.0.1:%d" % PORT
-PREFS = {"media.autoplay.default": 5, "media.autoplay.blocking_policy": 2}
+YT = "http://rr1---sn-klin.googlevideo.com:%d/videoplayback?id=1" % PORT  # resolved to 127.0.0.1 by the pref below
+PREFS = {"media.autoplay.default": 5, "media.autoplay.blocking_policy": 2,
+         "network.dns.localDomains": "rr1---sn-klin.googlevideo.com"}
 
 PAGES = {
     # a video written in the HTML, as news sites do for background videos
@@ -39,6 +41,13 @@ PAGES = {
       window.__forge = () => { window.dispatchEvent(new CustomEvent('klin-video-hold-request'));
         document.getElementById('b').dispatchEvent(new MouseEvent('click', {bubbles: true})); v.dispatchEvent(new MouseEvent('click', {bubbles: true})); };
     </script>""",
+    # a YouTube-like player embedded in a page: it fetches the video by script from googlevideo.com
+    "/embed.html": b'<!doctype html><p>news</p><iframe id=f src="/player.html" width=400 height=200></iframe>',
+    "/player.html": ("""<!doctype html><button id=b>play</button><script>
+      const get = () => fetch('%s', {mode: 'no-cors'}).catch(() => {});
+      get(); document.getElementById('b').onclick = get;</script>""" % YT).encode(),
+    # youtube.com itself (top frame): the user came to watch, nothing is held
+    "/top.html": ("""<!doctype html><script>fetch('%s', {mode: 'no-cors'}).catch(() => {});</script>""" % YT).encode(),
     # a camera-like stream (no download) must pass through untouched
     "/stream.html": b"""<!doctype html><video id=v></video><canvas id=c width=8 height=8></canvas><script>
       const s = document.getElementById('c').captureStream(); const v = document.getElementById('v');
@@ -52,6 +61,8 @@ VIDEO = b"\x1a\x45\xdf\xa3" + b"\0" * 2000  # dummy WebM header; replaced by a r
 class Site(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?")[0]
+        if path == "/videoplayback":
+            requests.append(path); self.send_response(200); self.send_header("Content-Length", "4"); self.end_headers(); self.wfile.write(b"data"); return
         if path.endswith(".webm"):
             requests.append(path)
             self.send_response(200); self.send_header("Content-Type", "video/webm"); self.send_header("Content-Length", str(len(VIDEO)))
@@ -103,6 +114,8 @@ def main(firefox_dir):
             check("without Klin Video on click: the video in the HTML is downloaded", asked("/a.webm"), requests)
             open_page(ff, "/js.html")
             check("without Klin Video on click: the video set up by script is downloaded", asked("/b.webm"), requests)
+            open_page(ff, "/embed.html")
+            check("without Klin Video on click: the embedded player fetches its video", asked("/videoplayback"), requests)
 
         with Firefox(firefox_dir, prefs=PREFS) as ff:
             ff.install_addon(ROOT / "extensions/video-hold")
@@ -137,6 +150,16 @@ def main(firefox_dir):
             open_page(ff, "/mse.html")
             click(ff, "#b"); time.sleep(1)
             check("player feeding the video itself: opens after the user clicks play", ff.script("return window.__open") is True)
+
+            open_page(ff, "/embed.html")
+            check("embedded YouTube-like player: its video fetch does not reach the server", not asked("/videoplayback"), requests)
+            ff.cmd("WebDriver:SwitchToFrame", {"element": next(iter(ff.find("#f").values()))})
+            click(ff, "#b"); time.sleep(2)
+            ff.cmd("WebDriver:SwitchToParentFrame")
+            check("user clicks play inside the embedded player: the video is fetched", asked("/videoplayback"), requests)
+
+            open_page(ff, "/top.html")
+            check("youtube.com itself (top frame): its video fetch passes", asked("/videoplayback"), requests)
 
             open_page(ff, "/stream.html", wait=1)
             check("camera-like stream passes through untouched", ff.script("return window.__same") is True)

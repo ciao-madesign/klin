@@ -9,7 +9,7 @@ banners are hidden. Three runs on one copy of Firefox:
 
 FIREFOX_DIR is modified (distribution/policies.json): use a copy. Needs `curl` and network access to
 addons.mozilla.org and raw.githubusercontent.com (uBlock Origin 1.76.0, pinned by sha256, and the sources
-of the two cookie-notice lists, which are not bundled with uBlock Origin).
+of the cookie-notice list, which is not bundled with uBlock Origin).
 """
 import hashlib, http.server, json, pathlib, subprocess, sys, tempfile, threading, time, zipfile
 
@@ -24,7 +24,6 @@ UBO_ID = "uBlock0@raymondhill.net"
 PIN = json.loads((ROOT / "build/third-party.json").read_text())["ublock-origin"]
 LISTS = {  # file served locally -> where the real content comes from
     "easylist-cookies.txt": "https://raw.githubusercontent.com/easylist/easylist/master/easylist_cookie/easylist_cookie_general_hide.txt",
-    "ublock-cookies.txt": "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/annoyances-cookies.txt",
 }
 PAGE = b"""<!doctype html><title>mock news site</title><body style="font:16px sans-serif">
 <h1 id=content>Article</h1><p>Some text.</p>
@@ -106,7 +105,9 @@ def run1(ff, url):
     wanted = [k for k in (shipped_managed or {}).get("toOverwrite", {}).get("filterLists", []) if k != "user-filters"]
     off = [k for k in wanted if not state.get(k)]
     check("run 1: every list in Klin's policy is switched on in uBlock Origin's dashboard", bool(wanted) and not off, "off or missing: %s" % off)
-    check("run 1: the cookie-notice lists are among them", {"fanboy-cookiemonster", "ublock-cookies-easylist"} <= set(wanted), wanted)
+    check("run 1: the cookie-notice list (hide only) is among them", "fanboy-cookiemonster" in wanted, wanted)
+    # uBlock's own cookie list clicks "Accept all" on sites without a reject button (owner decision 24 Dec 2026)
+    check("run 1: uBlock's cookie list, which clicks 'Accept all' on some sites, is not", "ublock-cookies-easylist" not in wanted, wanted)
     with zipfile.ZipFile(xpi) as z:
         assets = set(json.loads(z.read("assets/assets.json")))
     extra = [k for k, v in state.items() if v and k in assets and k not in wanted]

@@ -119,7 +119,7 @@ Owner's PC, Klin-test10, page language Italian, 2 runs each, theguardian.com/int
 | Klin with only "EasyList – Cookie Notices" (`fanboy-cookiemonster`) | 1.75 | 47 |
 | Klin with only "uBlock filters – Cookie Notices" (`ublock-cookies-easylist`) | 4.7 | 73 |
 
-Cause: the uBlock cookie list does not only hide banners; on sites without a reject button it clicks the site's own "Accept all". On theguardian.com for European visitors (`sourcepoint.theguardian.com##+js(trusted-click-element, button[title="Accept all"], …)`), so the page then loads its advertising and tracking: more requests and three times the CPU. In the list of 22 Dec 2026 about 340 of its 906 click rules press an accept-type button (234 press reject or "necessary only"). Klin's docs did not say this. nasa.gov: stock Firefox measured the same day used more CPU than Klin (7.0 against 3.5 s; the site now plays its video in Firefox).
+Cause: the uBlock cookie list does not only hide banners; on sites without a reject button it clicks the site's own "Accept all". On theguardian.com for European visitors (`sourcepoint.theguardian.com##+js(trusted-click-element, button[title="Accept all"], …)`), so the page then loads its advertising and tracking: more requests and three times the CPU. In the list of 22 Dec 2026 about 340 of its 906 click rules press an accept-type button (234 press reject or "necessary only"). Klin's docs did not say this. Owner decision (24 Dec 2026): Klin no longer uses that list. nasa.gov: stock Firefox measured the same day used more CPU than Klin (7.0 against 3.5 s; the site now plays its video in Firefox).
 
 ## Not measured
 

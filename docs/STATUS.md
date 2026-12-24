@@ -35,7 +35,7 @@ Note: ADR number 0008 does not exist on any branch (never committed); numbering 
 | Mail gateway guide ("Protect your email": service or own domain, 5–6 steps) | `extensions/alias-registry` (`page/guide.html`) + card in `extensions/welcome` | P44 | `acceptance/alias-registry/run-guide.py` |
 | Alias registry (which alias went to which site, who leaked it) | `extensions/alias-registry` | P26 | `acceptance/alias-registry` (+ `unit.js`, `run-disposable.py`) |
 | Username check: where a username exists (Sherlock site list, pinned) | `extensions/username-check` | P38 | `acceptance/username-check` (+ `unit.js`) |
-| Video on click: videos download only when started (Firefox 161; not yet signed) | `extensions/video-hold` | P47 | `acceptance/video-hold` |
+| Video on click: videos download only when started (Firefox 161; signed, in the package) | `extensions/video-hold` | P47 | `acceptance/video-hold` |
 
 Not built yet: workspaces/tabs UI, dashboard, Traffic Engine and monitors, Automation, AI, Search Intelligence, Data Footprint, Tor, mobile. Not shippable yet: see section 6.
 
@@ -140,6 +140,8 @@ Trial on the owner's Windows PC (21 Dec 2026, 2 sites, 1 run): the package varia
 **Video gap explained (22 Dec 2026):** two causes. weather.com: the owner's Firefox is Italian and Klin is en-US; the site shows English visitors a video page (Klin with Italian page language: no video, 0.17 MB on the second visit). nasa.gov: Klin's autoplay block makes Firefox fetch the blocked video again at every visit (confirmed on stock Firefox with only that setting). Excluded: uBlock Origin, Klin's extensions, policies, branding. Next: measure again with the same language; owner decision on stopping blocked videos from downloading at all (extension or engine patch). Details in `docs/BASELINE.md`.
 
 **Video on click (22 Dec 2026, owner request):** new extension `extensions/video-hold` (P47): videos set up by script are held in the page until started (Media Source players too), videos in the HTML have their downloads cancelled until a video is started in the tab; a click on the site's play button or on the video starts it at once. Test `tests/acceptance/video-hold/run.py` passed on Firefox 161.0 Linux (15/15: nothing downloaded without a click, faked clicks refused, started video plays, new page held again, camera streams untouched). Tool: `measure.py --add-addon FOLDER` installs it for a measuring run. Not done: measurement on nasa.gov and weather.com on the owner's PC (PC went offline), signing by the owner, bundle pin.
+
+**Video on click signed and pinned (24 Dec 2026):** `video-hold` 0.1.0 signed by the owner (Mozilla, unlisted, approved in minutes), published in release `extensions-0.2`, pinned with sha256 (`a535aa52…`) in `build/third-party.json`. Checked on the downloaded file: id, version, Mozilla signature files; the scripts are the same as in the repository. Bundle test passes on Firefox 161 Linux (all pinned Klin extensions installed, signed, active). Not yet seen on screen: needs a new test package (`Klin-test11`).
 
 **Video on click measured on the owner's PC (24 Dec 2026):** Klin-test10 plus the extension, nasa.gov and weather.com, 1 run: second visits 1.6 and 0.18 MB (before 5.9 and 6.3), 2 tabs idle for 2 min 0.25 MB (before 11.9). The site videos are no longer downloaded; an embedded YouTube player on nasa.gov still fetches about 1.5 MB per visit. Full 10-site measurement still to do. Details in `docs/BASELINE.md`.
 

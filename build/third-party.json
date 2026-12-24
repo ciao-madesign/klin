@@ -150,5 +150,14 @@
     "license": "MIT",
     "bundle": true,
     "note": "Klin's own extension, Mozilla-signed (unlisted, ADR 0010), unmodified; asset of the extensions-0.2 release of the klin repository. Fetched at build time only."
+  },
+  "klin-video-hold": {
+    "version": "0.1.0",
+    "id": "video-hold@klin",
+    "source": "https://github.com/ciao-madesign/klin/releases/download/extensions-0.2/video-hold%40klin-0.1.0.xpi",
+    "sha256": "a535aa521c7e5354bba05d2562bbd5e831bb6595d8797d659edbb0e6de5fcec7",
+    "license": "MIT",
+    "bundle": true,
+    "note": "Klin's own extension, Mozilla-signed (unlisted, ADR 0010), unmodified; asset of the extensions-0.2 release of the klin repository. Fetched at build time only."
   }
 }

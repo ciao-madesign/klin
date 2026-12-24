@@ -2,7 +2,7 @@
 
 Video on click: videos and audio download only when you start them. Pages that start a video by themselves (news sites, background videos) no longer spend your data. Owner request, 22 Dec 2026, after the baseline (`docs/BASELINE.md`): with Klin's autoplay block Firefox still downloaded blocked videos, and fetched them again at every visit.
 
-Status: **v0.1.0, tested in Firefox 161 on Linux; not yet signed or bundled** (the owner signs, ADR 0010).
+Status: **v0.1.0, tested in Firefox 161 on Linux; signed by Mozilla (24 Dec 2026) and in the package** (ADR 0010).
 
 How it works:
 - **Videos set up by the page's scripts** (most sites and players) are held in the page (`main.js`, runs in the page's own context before the page's scripts): the address is kept aside and given to the video only when it is started. Players that feed the video themselves (Media Source) wait for the stream to open, so they download nothing either.

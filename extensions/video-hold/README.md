@@ -20,4 +20,4 @@ Limits (known, not yet measured on real sites):
 - A page that really wants to bypass this can (for example by taking the video functions from a fresh frame). It is meant for ordinary sites, not for hostile ones.
 - Video in `<embed>`/`<object>` and sound made with Web Audio are not covered.
 - No per-site setting yet ("always allow video here").
-- Not yet measured on nasa.gov and weather.com (the reason it exists): to do on the owner's PC with `measure.py --add-addon`.
+- Measured on the owner's PC (24 Dec 2026, 1 run): nasa.gov and weather.com second visits 1.6 and 0.18 MB instead of 5.9 and 6.3; two tabs idle 0.25 instead of 11.9 MB. An embedded YouTube player still fetched about 1.5 MB per visit (`googlevideo.com`): not yet handled.

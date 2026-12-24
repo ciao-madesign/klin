@@ -69,6 +69,20 @@ Next: measure again with the same language on both sides; decide how Klin stops 
 
 Klin uses more CPU than stock (about 30 to 60% more in this run); part of it is the video above. To measure again with the same language.
 
+### With the Video on click extension (24 Dec 2026)
+
+Same two sites, Klin-test10 plus `extensions/video-hold` 0.1.0 (`measure.py --add-addon`), 1 run, 2 min idle, compared with Klin as built without uBlock Origin (the closest earlier run of the same length):
+
+| MB | Klin as built | Klin + Video on click |
+|---|---|---|
+| nasa.gov, first visit | 12.9 | 9.2 |
+| weather.com, first visit | 6.4 | 3.5 |
+| nasa.gov, second visit | 5.9 | 1.6 |
+| weather.com, second visit | 6.3 | 0.18 |
+| 2 tabs open for 2 min | 11.9 | 0.25 |
+
+The videos of nasa.gov and weather.com are no longer downloaded. What remains on nasa.gov (1.5 MB on each visit) is an embedded YouTube player (`googlevideo.com`), which fetches a first piece of video by itself inside its frame; to look at. Stock Firefox 161 for comparison (same tool path): 0.34 / 0.34 MB on the second visits, 0.33 MB idle. One run only: the full 10-site measurement with the extension is still to do.
+
 ## Not measured
 
 - CPU of the first run (21 Dec): wrong (some negative), tool fixed since; measured again on 161 above.
